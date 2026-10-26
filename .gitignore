@@ -19,3 +19,13 @@ DIRECTORIO*.xlsx
 # nada a quien visita el sitio.
 graphify-out/
 .superpowers/
+
+# Seguridad: credenciales locales; ejemplos sin secretos permitidos.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+.clasprc.json
+client_secret_*.apps.googleusercontent.com.json
