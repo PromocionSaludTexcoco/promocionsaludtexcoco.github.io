@@ -98,7 +98,7 @@ const RECURSOS = [
     tema: [],
     publico: 'Coordinaciones, promotores y psicólogos',
     modalidad: 'Mensual',
-    url: 'https://oscarog23.github.io/PortalPromocion/',
+    url: 'https://promocionsaludtexcoco.github.io/PortalPromocion/',
     accion: 'Entrar al portal',
     estado: 'ok' },
 
