@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Territorio y Croquis AGEB — Promoción a la Salud · Jurisdicción Sanitaria Texcoco</title>
+  <meta name="description" content="Herramienta territorial de campo: croquis general y croquis manzanero por AGEB conforme al manual, con calles, manzanas identificadas, sitios de interés (INEGI) y censo poblacional.">
+  <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#9F2241">
+  <!-- Sin fuentes remotas: abre al instante en campo y con señal débil. -->
+  <link rel="stylesheet" href="style.css?v=20261008a">
+  <style>
+    .ag-filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px;background:#fff;border:1px solid #e5e0d8;border-radius:14px;padding:16px}
+    .ag-filtros label{display:block;font-size:13px;font-weight:700;color:#6E1727;margin-bottom:4px}
+    .ag-filtros select,.ag-filtros input{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid #d5cdc2;border-radius:10px;font:500 15px inherit;background:#fff;color:#1b1b1b}
+    .ag-filtros select:focus,.ag-filtros input:focus{outline:none;border-color:#8A1E32;box-shadow:0 0 0 3px rgba(138,30,50,.14)}
+    .ag-resumen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;color:#555;font-size:14px}
+    .ag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+    .ag-card{background:#fff;border:1px solid #e5e0d8;border-left:5px solid #8A1E32;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+    .ag-card.parcial{border-left-color:#d97706}
+    .ag-card.descubierta,.ag-card.fuera{border-left-color:#b91c1c}
+    .ag-card.cubierta{border-left-color:#15803d}
+    .ag-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+    .ag-clave{font-size:19px;font-weight:800;color:#6E1727}
+    .ag-badge{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#f3efe8;color:#444}
+    .ag-badge.cubierta{background:#dcfce7;color:#166534}
+    .ag-badge.parcial{background:#fef3c7;color:#92400e}
+    .ag-badge.descubierta,.ag-badge.fuera{background:#fee2e2;color:#991b1b}
+    .ag-meta{font-size:13.5px;color:#333;line-height:1.4}
+    .ag-meta small{display:block;color:#666;margin-top:2px}
+    .ag-kpis{display:flex;gap:12px;font-size:13px;color:#555;border-top:1px solid #f0ece5;padding-top:8px}
+    .ag-kpis b{color:#1b1b1b}
+    .ag-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:10px;background:#8A1E32;color:#fff;font-weight:700;font-size:14px;text-decoration:none;margin-top:auto}
+    .ag-btn:hover{background:#6E1727}
+    .ag-acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.ag-acc>a{flex:1 1 140px}
+    .ag-herr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .ag-caja{background:#fff;border:1px solid #e5e0d8;border-radius:12px;padding:16px}
+    .ag-caja h3{margin:0 0 6px;color:#6E1727;font-size:17px}
+    .ag-caja p{margin:0 0 12px;font-size:14px;color:#444}
+    .ag-btn-sec{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:10px;border:2px solid #8A1E32;color:#6E1727;font-weight:700;font-size:14px;text-decoration:none}
+    .ag-mas{text-align:center;margin-top:18px}
+    .ag-mas button{min-height:44px;padding:10px 22px;border:2px solid #8A1E32;border-radius:10px;background:#fff;color:#6E1727;font-weight:700;font-size:15px;cursor:pointer}
+  </style>
+</head>
+<body class="pg-body">
+
+  <div id="site-nav"></div>
+
+  <main id="main" tabindex="-1">
+
+    <div class="page-hero" style="--ph-color: var(--crimson-dk)">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta de navegación">
+          <a href="index.html">Inicio</a>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <a href="promocion.html">Promoción de la Salud</a>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          <span>Territorio y Croquis AGEB</span>
+        </nav>
+        <h1 class="ph-title">Territorio y Croquis (AGEB)</h1>
+        <p class="ph-desc">
+          Consulta e imprime los dos croquis del manual para cada una de las 370 AGEB de la Jurisdicción Sanitaria
+          XIX Texcoco: el <b>croquis general</b> (manzanas identificadas, cuadrantes, escuelas, clínicas, iglesias,
+          mercados, industrias, veterinarios y barreras naturales) y el <b>croquis manzanero</b> (una hoja por
+          manzana con su censo poblacional).
+        </p>
+      </div>
+    </div>
+
+    <div class="pg-alcance">
+      <div class="container">
+        <p>
+          <strong>Ligero para campo:</strong> cada AGEB se abre por separado (~60 KB en promedio). El croquis general
+          permite buscar manzanas y marcar recorridos en tu teléfono; el manzanero se filtra por universo, cuadrante o
+          número de manzana antes de imprimir en hoja carta. Fuentes: INEGI (Marco Geoestadístico 2025, DENUE 2025 y
+          Censo 2020). Sin datos nominales de personal ni pacientes.
+        </p>
+      </div>
+    </div>
+
+    <section class="section-block" id="buscador">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag crimson">Herramienta de campo</div>
+          <h2>Busca tu AGEB o Unidad de Salud</h2>
+          <p>Filtra por municipio, unidad o escribe la clave AGEB, localidad o colonia.</p>
+        </div>
+
+        <div class="ag-filtros">
+          <div>
+            <label for="fMun">Municipio</label>
+            <select id="fMun"><option value="">Todos los municipios</option></select>
+          </div>
+          <div>
+            <label for="fUni">Unidad de salud</label>
+            <select id="fUni"><option value="">Todas las unidades</option></select>
+          </div>
+          <div>
+            <label for="fEst">Cobertura</label>
+            <select id="fEst">
+              <option value="">Todas</option>
+              <option value="cubierta">Cubierta</option>
+              <option value="parcial">Parcial</option>
+              <option value="descubierta">Descubierta</option>
+              <option value="fuera">Sin unidad en padrón</option>
+            </select>
+          </div>
+          <div>
+            <label for="fTxt">Buscar AGEB, localidad o colonia</label>
+            <input id="fTxt" type="search" placeholder="Ej. 017-0, Tlatel, Texcoco">
+          </div>
+        </div>
+
+        <div class="ag-resumen">
+          <span id="agConteo">Cargando catálogo de AGEBs…</span>
+          <span id="agTip">Consejo: abre tu croquis antes de salir a campo o guárdalo en PDF.</span>
+        </div>
+
+        <div class="ag-grid" id="agGrid"></div>
+        <div class="ag-mas" id="agMasWrap" hidden>
+          <button type="button" id="agMasBtn">Mostrar más AGEBs</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block alt" id="herramientas">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag gold">Consulta complementaria</div>
+          <h2>Mapa general y descargas</h2>
+          <p>Para consulta en computadora o con Wi-Fi cuando necesites ver toda la jurisdicción junta.</p>
+        </div>
+        <div class="ag-herr">
+          <div class="ag-caja">
+            <h3>Mapa jurisdiccional completo (370 AGEB)</h3>
+            <p>Vista interactiva de toda la jurisdicción con cobertura por unidad y capas de colonias. Archivo pesado (~2.2 MB): se recomienda abrir con Wi-Fi o en computadora.</p>
+            <a class="ag-btn-sec" href="agebs/mapa_agebs_js.html" target="_blank" rel="noopener">Abrir mapa general</a>
+          </div>
+          <div class="ag-caja">
+            <h3>Índice tabular y catálogo CSV</h3>
+            <p>Lista directa de todos los croquis (general y manzanero) y tabla por manzana con cuadrante, universo sugerido, viviendas, habitantes, familias de población abierta y sitios INEGI, para planeación en unidad.</p>
+            <a class="ag-btn-sec" href="agebs/index.html" target="_blank" rel="noopener">Ver índice simple</a>
+            <a class="ag-btn-sec" href="agebs/manzanas.csv" download style="margin-left:8px">Descargar manzanas.csv</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/data/recursos.js?v=20261008a"></script>
+  <script src="components.js?v=20261008a"></script>
+  <script src="script.js?v=20261008a"></script>
+  <script src="agebs/catalogo.js?v=20261216a"></script>
+  <script>
+  (function () {
+    var lista = Array.isArray(window.CATALOGO_AGEBS) ? window.CATALOGO_AGEBS : [];
+    var fMun = document.getElementById('fMun');
+    var fUni = document.getElementById('fUni');
+    var fEst = document.getElementById('fEst');
+    var fTxt = document.getElementById('fTxt');
+    var grid = document.getElementById('agGrid');
+    var conteo = document.getElementById('agConteo');
+    var masWrap = document.getElementById('agMasWrap');
+    var masBtn = document.getElementById('agMasBtn');
+    var limite = 36, filtrada = [];
+
+    var EST_TXT = { cubierta: 'Cubierta', parcial: 'Parcial', descubierta: 'Descubierta', fuera: 'Sin unidad en padrón' };
+    function norm(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+    function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function miles(v) { return v == null ? '—' : Number(v).toLocaleString('es-MX'); }
+
+    var muns = {}, unis = {};
+    lista.forEach(function (a) {
+      if (a.municipio) muns[a.municipio] = true;
+      (a.unidades || []).forEach(function (u) { if (u) unis[u] = true; });
+    });
+    Object.keys(muns).sort().forEach(function (m) { fMun.insertAdjacentHTML('beforeend', '<option value="' + esc(m) + '">' + esc(m) + '</option>'); });
+    Object.keys(unis).sort().forEach(function (u) { fUni.insertAdjacentHTML('beforeend', '<option value="' + esc(u) + '">' + esc(u) + '</option>'); });
+
+    function pintar() {
+      var slice = filtrada.slice(0, limite);
+      conteo.textContent = filtrada.length === 1
+        ? '1 AGEB encontrada'
+        : filtrada.length + ' AGEBs encontradas (mostrando ' + slice.length + ')';
+      if (!slice.length) {
+        grid.innerHTML = '<p style="grid-column:1/-1;color:#555">No hay AGEBs que coincidan con esos filtros.</p>';
+        masWrap.hidden = true;
+        return;
+      }
+      grid.innerHTML = slice.map(function (a) {
+        var est = a.estado || '', estTxt = EST_TXT[est] || est || 'Sin clasificar';
+        var unisTxt = (a.unidades || []).join(' · ') || 'Sin unidad registrada';
+        var colTxt = a.colonias ? '<small>Colonias/padrón: ' + esc(a.colonias) + '</small>' : '';
+        return '<article class="ag-card ' + esc(est) + '">' +
+          '<div class="ag-top"><span class="ag-clave">AGEB ' + esc(a.ageb) + '</span>' +
+          '<span class="ag-badge ' + esc(est) + '">' + esc(estTxt) + '</span></div>' +
+          '<div class="ag-meta"><strong>' + esc(a.municipio) + '</strong> · ' + esc(a.loc) +
+          '<small>Unidad: ' + esc(unisTxt) + '</small>' + colTxt + '</div>' +
+          '<div class="ag-kpis"><span><b>' + a.manzanas + '</b> manzanas</span>' +
+          '<span><b>' + miles(a.viv) + '</b> viv. 2020</span>' +
+          '<span><b>' + miles(a.pob) + '</b> hab. 2020</span></div>' +
+          '<div class="ag-acc"><a class="ag-btn" href="agebs/' + esc(a.archivo) + '" target="_blank" rel="noopener">Croquis general</a>' +
+          (a.manzanero ? '<a class="ag-btn-sec" href="agebs/' + esc(a.manzanero) + '" target="_blank" rel="noopener">Croquis manzanero</a>' : '') +
+          '</div>' +
+          '</article>';
+      }).join('');
+      masWrap.hidden = filtrada.length <= limite;
+    }
+
+    function filtrar() {
+      var m = fMun.value, u = fUni.value, e = fEst.value, q = norm(fTxt.value.trim());
+      filtrada = lista.filter(function (a) {
+        if (m && a.municipio !== m) return false;
+        if (u && (a.unidades || []).indexOf(u) === -1) return false;
+        if (e && a.estado !== e) return false;
+        if (q) {
+          var hay = norm([a.ageb, a.ageb.replace('-', ''), a.municipio, a.loc, a.colonias, (a.unidades || []).join(' ')].join(' '));
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+      limite = 36;
+      pintar();
+    }
+
+    [fMun, fUni, fEst].forEach(function (el) { el.addEventListener('change', filtrar); });
+    fTxt.addEventListener('input', filtrar);
+    masBtn.addEventListener('click', function () { limite += 48; pintar(); });
+    filtrar();
+  })();
+  </script>
+</body>
+</html>

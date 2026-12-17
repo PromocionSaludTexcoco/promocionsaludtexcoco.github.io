@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Croquis manzanero · AGEB 006-A · Tezoyuca</title><style>
+@page{size:letter portrait;margin:10mm}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#1b1b1b;margin:0;background:#f3efe8}
+.barra{position:sticky;top:0;z-index:20;background:#6E1727;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.barra a,.barra button,.barra select{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 11px;font:600 13px inherit;cursor:pointer;text-decoration:none}
+.barra select option{color:#1b1b1b}
+.barra button.pri{background:#B78D55;border-color:#B78D55;color:#1b1b1b;font-weight:700}
+.barra input[type=search]{border:none;border-radius:8px;padding:7px 10px;font:600 13px inherit;width:150px;color:#1b1b1b}
+.barra label{font-size:13px;display:flex;align-items:center;gap:4px}
+.aviso{max-width:216mm;margin:8px auto;background:#fff;border-left:4px solid #B78D55;padding:8px 12px;font-size:13px}
+.hoja{scroll-margin-top:130px;background:#fff;width:min(216mm,100%);margin:10px auto;padding:9mm;box-shadow:0 2px 10px #0002;break-after:page;page-break-after:always}
+.oculta{display:none!important}
+.cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.cab h1{font-size:17pt;margin:0;color:#8A1E32}
+.cab .lugar{font-size:9pt;color:#444;margin-top:2pt}
+.clave{background:#FFF6B3;border:1.5pt solid #9a8a2a;padding:5pt 9pt;font-size:10pt;line-height:1.55;min-width:62mm}
+.clave b{font-size:11.5pt}
+.linea{display:inline-block;min-width:16mm;border-bottom:1pt solid #333;text-align:center}
+.datos{display:grid;grid-template-columns:repeat(4,1fr);gap:2pt 10pt;font-size:8.5pt;margin:6pt 0}
+.datos div{border-bottom:1pt solid #aaa;padding:5pt 0 1pt}
+.dibujo{border:1pt solid #999;border-radius:3pt;position:relative}
+.dibujo .norte{position:absolute;top:4pt;left:6pt;text-align:center;font:800 10pt inherit;line-height:1}
+.dibujo .norte b{display:block;font-size:16pt}
+.dibujo svg{width:100%;height:118mm;display:block}
+.mzp{fill:#fbf7ef;stroke:#222;stroke-width:2;vector-effect:non-scaling-stroke}
+.calle{font-weight:700;fill:#334155;text-anchor:middle;dominant-baseline:central}
+.part{fill:#8A1E32}
+.part-t{fill:#8A1E32;font-weight:700}
+.st{dominant-baseline:central;text-anchor:middle;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:.3em}
+.ley{font-size:8pt;color:#333;display:flex;flex-wrap:wrap;gap:4pt 12pt;margin:4pt 0}
+.ley i{display:inline-block;width:10pt;height:9pt;vertical-align:middle;margin-right:3pt;border:1pt solid #333}
+h2{font-size:10.5pt;margin:7pt 0 3pt;color:#8A1E32}
+table{width:100%;border-collapse:collapse;font-size:8pt}
+th{background:#8A1E32;color:#fff;padding:3pt;border:1pt solid #8A1E32;font-size:7.5pt}
+td{border:1pt solid #bbb;padding:1pt 3pt;vertical-align:top}
+.ref td{text-align:center}
+.censo td{height:17pt}
+.censo td.n{text-align:center;font-weight:700;width:9mm}
+.chk{width:13mm}
+.fuente{font-size:7pt;color:#666;margin-top:4pt}
+.c-salud{fill:#b91c1c;color:#b91c1c}.c-farmacia{fill:#db2777;color:#db2777}.c-escuela{fill:#1d4ed8;color:#1d4ed8}
+.c-industria{fill:#4b5563;color:#4b5563}.c-mercado{fill:#c2410c;color:#c2410c}.c-veterinario{fill:#15803d;color:#15803d}
+.c-iglesia{fill:#6d28d9;color:#6d28d9}.c-gobierno{fill:#0e7490;color:#0e7490}.c-referencia{fill:#57534e;color:#57534e}
+.c-comercio{fill:#a16207;color:#a16207}
+@media (max-width:720px){.hoja{padding:12px}.datos{grid-template-columns:1fr 1fr}.dibujo svg{height:auto;aspect-ratio:4/3}
+ table{display:block;overflow-x:auto;max-width:100%}}
+@media print{body{background:#fff}.hoja{margin:0;box-shadow:none;width:auto;padding:0}.no-print{display:none!important}}
+</style></head><body><div class="barra no-print"><a href="100-006-A.html">← Croquis general de la AGEB</a><select id="fU" aria-label="Universo"><option value="">Todos los universos</option><option value="1">Universo U1</option></select><select id="fC" aria-label="Cuadrante"><option value="">Todos los cuadrantes</option><option value="1">Cuadrante 1 (NE)</option><option value="2">Cuadrante 2 (SE)</option><option value="3">Cuadrante 3 (SO)</option><option value="4">Cuadrante 4 (NO)</option></select><input id="fM" type="search" placeholder="Manzanas: 1-10, 15" aria-label="Manzanas"><label><input type="checkbox" id="fR" checked> Cara posterior (censo)</label><span><b id="cnt">0</b> manzanas</span><button type="button" class="pri" onclick="window.print()">Imprimir / PDF</button></div><div class="aviso no-print"><b>Croquis manzanero · AGEB 006-A</b> · Tezoyuca · 7 manzanas. Filtra por universo, cuadrante o número de manzana e imprime solo lo que vas a levantar. Cada manzana lleva su cara frontal (croquis) y su cara posterior (censo poblacional).</div><main id="hojas"></main><script type="application/json" id="datos">{"clave":"151000001-006-A","municipio":"Tezoyuca","localidad":"Tezoyuca","unidad":"CEAPS TEZOYUCA","filas":26,"iconos":{"salud":"✚","farmacia":"+","escuela":"▲","industria":"■","mercado":"◆","veterinario":"♣","iglesia":"✝","gobierno":"★","referencia":"●","comercio":"·"},"categorias":{"salud":"Clínicas y servicios de salud","farmacia":"Farmacias","escuela":"Escuelas y guarderías","industria":"Industrias","mercado":"Mercados y tianguis","veterinario":"Consultorios veterinarios","iglesia":"Iglesias y templos","gobierno":"Oficinas públicas","referencia":"Otros puntos de referencia","comercio":"Comercios y servicios"},"manzanas":[{"id":"001","etq":"1","loc":"0001","cuad":4,"u":1,"w":279.8,"h":290.2,"d":"M251.7 221.0L240.6 290.2L0.0 284.0L27.0 0.0L111.3 15.1L279.8 45.4L251.7 221.0Z","p":[27.0,0.0],"calles":{"norte":["Avenida Independencia"],"sur":["Avenida del Trabajo"],"oriente":["Calle 20 de Noviembre"],"poniente":["Avenida Camino del Pasto"]},"col":"","ref":{"pob":20,"viv":6,"vivh":6,"hog":6,"sin":5,"imss":8,"issste":0,"issemym":0,"bien":7,"otra":0,"p0a2":null,"p60":5,"disc":0,"mef":8,"piso":0,"nodren":0,"aguafv":0},"fam":2,"filas":13,"s":[[1,"salud","CEAPS TEZOYUCA (CLUES MCIMB012406)","Unidad ISEM · CENTROS AVANZADOS DE ATENCIÓN PRIMARIA A LA SALUD (CAAPS)","",276.5,75.2],[2,"salud","CLINICA DEL IMSS","Hospital (público)","31 a 50 personas",212.6,33.3],[5,"escuela","ESCUELA SECUNDARIA OFICIAL N 212 BELISARIO DOMINGUEZ","Secundaria general (público)","11 a 30 personas",197.6,289.1],[6,"escuela","ESCUELA SECUNDARIA OFICIAL N 212 BELISARIO DOMINGUEZ","Secundaria general (público)","11 a 30 personas",197.6,289.1],[7,"escuela","JARDIN DE NIÑOS","Preescolar (público)","6 a 10 personas",163.7,24.5],[12,"referencia","Deportivo 18 de Marzo","Cancha","",211.4,158.3],[0,"comercio","BODEGA DE TAMBOS SIN NOMBRE","Comercio al por menor de artículos para la limpieza","0 a 5 personas",12.8,149.5]],"refloc":""},{"id":"002","etq":"2","loc":"0001","cuad":4,"u":1,"w":303.2,"h":903.2,"d":"M196.3 5.2L187.5 80.9L194.2 81.6L202.2 5.3L303.2 7.3L167.9 903.2L76.9 782.0L0.0 683.6L52.2 95.6L57.6 0.0L196.3 5.2Z","p":[57.6,0.0],"calles":{"norte":["Avenida Camino del Pasto","Avenida del Trabajo"],"sur":["Calle 20 de Noviembre","Avenida La Regadera"]},"col":"","ref":{"pob":50,"viv":21,"vivh":15,"hog":15,"sin":10,"imss":10,"issste":0,"issemym":0,"bien":13,"otra":17,"p0a2":null,"p60":null,"disc":5,"mef":14,"piso":0,"nodren":0,"aguafv":0},"fam":4,"filas":25,"s":[[8,"industria","GM PAVIMENTOS DE MEXICO","Fabricación de productos de asfalto","11 a 30 personas",13.4,532.2],[9,"industria","INDUSTRIA METALOCARROCERA AEROPUERTO","Fabricación de carrocerías y remolques","11 a 30 personas",55.5,36.2],[10,"industria","LAMINADO Y PLEGADIZOS","Fabricación de envases de cartón","11 a 30 personas",301.7,7.3],[11,"gobierno","CENTRO DE REHABILITACION LA RESURRECCION AA","Asistencia social","0 a 5 personas",22.4,431.2],[0,"industria","TABIQUERA SIN NOMBRE","Fabricación de tubos y bloques de cemento y concreto","0 a 5 personas",188.1,769.2],[0,"comercio","CENTRO DE CARBURACION","Comercio al por menor de gas LP en estaciones de carburación","0 a 5 personas",47.3,150.2],[0,"comercio","MISCELANEA LAS NIETAS DE DON JUAN","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",293.7,7.2],[0,"comercio","OXXO SUC 50TYX TEZOYUCA MEX","Comercio al por menor en minisupers","0 a 5 personas",12.7,540.0],[0,"comercio","SERVIFACIL SA DE CV","Comercio al por menor de gasolina y diésel","11 a 30 personas",84.9,792.7]],"refloc":""},{"id":"003","etq":"3","loc":"0001","cuad":4,"u":1,"w":178.5,"h":212.8,"d":"M70.5 13.9L112.4 24.6L126.8 38.2L178.5 46.4L157.7 175.9L152.1 211.3L134.5 212.8L75.4 204.7L0.0 190.6L1.7 143.1L2.7 65.7L5.4 0.0L70.5 13.9Z","p":[5.4,0.0],"calles":{"norte":["Calle Emiliano Zapata"],"sur":["Avenida Independencia"],"oriente":["Calle 20 de Noviembre"],"poniente":["Calle Solidaridad"]},"col":"","ref":{"pob":74,"viv":18,"vivh":17,"hog":17,"sin":28,"imss":18,"issste":0,"issemym":0,"bien":27,"otra":0,"p0a2":4,"p60":3,"disc":null,"mef":22,"piso":0,"nodren":0,"aguafv":null},"fam":5,"filas":21,"s":[[3,"salud","CENTRO DE IMAGEN RADIOLOGICA TEZOYUCA","Laboratorio (privado)","0 a 5 personas",76.0,204.8],[4,"salud","CONSULTORIOS DENTALES DEL SECTOR PRIVADO SIN NOMBRE","Consultorio dental (privado)","0 a 5 personas",154.5,196.4],[0,"comercio","EL MANANTIAL","Panadería, tortillería o purificadora","0 a 5 personas",98.0,207.8],[0,"comercio","ESTETICA DIAMART","Salones y clínicas de belleza y peluquerías","0 a 5 personas",166.8,119.5],[0,"comercio","MATERIALES PARA CONSTRUCCION","Comercio al por menor en ferreterías y tlapalerías","0 a 5 personas",174.6,70.4],[0,"comercio","MATERIAS PRIMAS ALEX","Comercio al por menor de dulces y materias primas para repostería","0 a 5 personas",136.9,212.6],[0,"comercio","MISCELANEA JUDITH","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",166.8,119.5],[0,"comercio","PAPEL PICADO EL FOGONZITO","Comercio al por menor de otros artículos para la decoración de interiores","0 a 5 personas",157.5,177.4],[0,"comercio","SERVICIO ELECTRICO JAPONES","Reparación del sistema eléctrico y electrónico de automóviles y camiones","0 a 5 personas",168.1,111.4],[0,"comercio","TORTILLERIA LA ROTATIVA DEL MAICITO","Panadería, tortillería o purificadora","0 a 5 personas",162.5,146.4]],"refloc":""},{"id":"005","etq":"5","loc":"0001","cuad":3,"u":1,"w":239.3,"h":723.5,"d":"M96.5 0.0L232.0 7.7L239.3 114.6L239.3 164.9L236.6 198.4L189.7 389.6L98.6 723.5L0.0 600.1L96.5 0.0Z","p":[96.5,0.0],"calles":{"norte":["Calle 20 de Noviembre","Calle A la Prepa"],"sur":["Avenida La Regadera"]},"col":"","ref":{},"fam":null,"filas":13,"s":[],"refloc":""},{"id":"006","etq":"6","loc":"0001","cuad":2,"u":1,"w":815.5,"h":416.3,"d":"M44.0 4.5L45.6 0.0L273.8 18.0L268.2 97.9L254.8 205.3L264.4 205.1L282.8 16.1L631.2 38.2L610.5 226.6L622.3 226.4L643.0 37.9L736.3 46.5L815.5 50.9L811.2 164.3L811.0 207.8L807.4 222.9L802.7 235.3L796.7 246.0L786.3 256.9L759.8 278.6L657.5 353.6L634.2 359.3L587.0 398.9L582.6 416.3L320.7 397.4L0.0 372.8L52.4 160.0L44.0 4.5Z","p":[45.6,0.0],"calles":{"norte":["Calle A la Prepa"],"oriente":["Calle Pascual Luna"]},"col":"","ref":{},"fam":null,"filas":13,"s":[],"refloc":""},{"id":"007","etq":"7","loc":"0001","cuad":1,"u":1,"w":246.8,"h":298.1,"d":"M110.9 29.6L156.3 24.7L193.2 18.9L212.7 12.9L243.3 0.0L246.8 4.4L219.2 26.2L185.4 48.1L162.6 82.1L140.8 136.7L137.0 169.7L123.8 208.4L113.1 233.8L106.1 249.0L92.9 260.4L55.1 278.0L40.6 282.2L8.9 295.7L0.0 298.1L36.4 268.9L82.7 229.4L102.9 202.2L109.1 179.7L110.9 29.6Z","p":[110.9,29.6],"calles":{"norte":["Calle Río Papalotla"]},"col":"","ref":{},"fam":null,"filas":13,"s":[],"refloc":""},{"id":"008","etq":"8","loc":"0001","cuad":2,"u":1,"w":677.6,"h":443.6,"d":"M98.2 0.0L677.6 37.7L512.0 165.7L401.0 248.4L271.6 339.9L266.4 331.1L201.3 383.8L197.6 394.0L158.3 421.0L146.1 430.2L138.4 433.7L114.9 440.4L93.7 443.6L73.4 440.7L67.8 438.6L0.0 341.3L19.0 283.4L98.2 0.0Z","p":[98.2,0.0],"calles":{"sur":["Avenida La Regadera"]},"col":"","ref":{},"fam":null,"filas":13,"s":[],"refloc":""}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('datos').textContent);
+var ICON=D.iconos,CAT=D.categorias;
+function e(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function v(x){return x==null?'—':x.toLocaleString('es-MX');}
+function svgMz(m){
+  var W=m.w,H=m.h,L=Math.max(W,H,10),pad=L*0.22,fs=L*0.045;
+  var vb=[-pad,-pad,W+2*pad,H+2*pad].map(function(n){return n.toFixed(1);}).join(' ');
+  var s='<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">';
+  s+='<path class="mzp" d="'+m.d+'"/>';
+  var c=m.calles||{};
+  if(c.norte)s+='<text class="calle" x="'+(W/2)+'" y="'+(-pad*0.45)+'" font-size="'+fs+'">'+e(c.norte.join(' / '))+'</text>';
+  if(c.sur)s+='<text class="calle" x="'+(W/2)+'" y="'+(H+pad*0.45)+'" font-size="'+fs+'">'+e(c.sur.join(' / '))+'</text>';
+  if(c.poniente)s+='<text class="calle" transform="translate('+(-pad*0.45)+' '+(H/2)+') rotate(-90)" font-size="'+fs+'">'+e(c.poniente.join(' / '))+'</text>';
+  if(c.oriente)s+='<text class="calle" transform="translate('+(W+pad*0.45)+' '+(H/2)+') rotate(90)" font-size="'+fs+'">'+e(c.oriente.join(' / '))+'</text>';
+  var px=m.p[0],py=m.p[1],r=L*0.022;
+  s+='<circle class="part" cx="'+px+'" cy="'+py+'" r="'+r+'"/><text class="part-t" x="'+(px+r*1.6)+'" y="'+(py-r*1.6)+'" font-size="'+(fs*0.85)+'">Punto de partida ↻</text>';
+  var muchos=m.s.length>40;
+  m.s.forEach(function(x,i){
+    if(muchos&&x[1]==='comercio'){s+='<circle class="c-comercio" cx="'+x[5]+'" cy="'+x[6]+'" r="'+(fs*0.18)+'"/>';return;}
+    s+='<text class="st c-'+x[1]+'" x="'+x[5]+'" y="'+x[6]+'" font-size="'+(fs*(x[1]==='comercio'?0.8:1.05))+'">'+ICON[x[1]]+(i+1)+'</text>';
+  });
+  return s+'</svg>';
+}
+function frontal(m){
+  var r=m.ref||{},h='<section class="hoja frente" id="'+e(m.id)+'" data-id="'+e(m.id)+'" data-u="'+m.u+'" data-c="'+m.cuad+'">';
+  h+='<div class="cab"><div><h1>Croquis manzanero · Manzana '+e(m.etq)+'</h1><div class="lugar">'+e(D.municipio)+' · '+e(D.localidad)+(m.col?' · '+e(m.col):'')+'</div></div>';
+  h+='<div class="clave">Clave del AGEB: <b>'+e(D.clave)+'</b><br>No. de manzana: <b>'+e(m.id)+'</b><br>No. de viviendas: <span class="linea">&nbsp;</span> <small>('+(m.refloc?'localidad: ':'Censo 2020: ')+v(r.viv)+')</small></div></div>';
+  h+='<div class="datos"><div>Cuadrante: <b>'+m.cuad+'</b></div><div>Universo sugerido: <b>U'+m.u+'</b></div><div>Unidad: '+e(D.unidad)+'</div><div>TAPS / CS:</div>'
+    +'<div>Fecha de levantamiento:</div><div>Casas habitadas:</div><div>Casas deshabitadas:</div><div>Familias:</div></div>';
+  h+='<div class="dibujo"><div class="norte"><b>▲</b>N</div>'+svgMz(m)+'</div>';
+  h+='<div class="ley"><span><i style="background:#c0392b"></i>vivienda sin seguridad social (rojo)</span><span><i style="background:#5a9e2f"></i>vivienda con seguridad social (verde)</span>'
+    +'<span>Numera las casas desde el punto de partida en el sentido de las manecillas del reloj ↻</span></div>';
+  h+='<h2>'+(m.refloc?'Censo 2020 de la localidad '+e(m.refloc)+' (ITER, INEGI: toda la localidad, no solo esta manzana)':'Censo 2020 en esta manzana (referencia, INEGI)')+'</h2><table class="ref"><tr><th>Habitantes</th><th>Viviendas</th><th>Hogares</th><th>Sin derecho&shy;habiencia</th><th>IMSS</th><th>ISSSTE</th><th>ISSEMYM</th><th>IMSS-Bienestar / S.P.</th><th>Menores de 3</th><th>60 y más</th><th>Con discapacidad</th><th>Mujeres 15-49</th></tr>'
+    +'<tr><td>'+[r.pob,r.viv,r.hog,r.sin,r.imss,r.issste,r.issemym,r.bien,r.p0a2,r.p60,r.disc,r.mef].map(v).join('</td><td>')+'</td></tr></table>';
+  if(m.s.length){
+    h+='<h2>Lo que INEGI ya registra en esta manzana: verifícalo y dibújalo ('+m.s.length+')</h2><table><tr><th>#</th><th>Sitio</th><th>Tipo</th><th>Dato del manual</th><th>En croquis general</th><th class="chk">¿Sigue? ✓ / ✗</th></tr>';
+    m.s.forEach(function(x,i){
+      var dato=x[1]==='escuela'?'Alumnos: ______'+(x[4]?' · personal '+x[4]:''):x[1]==='industria'?'Trabajadores: '+(x[4]||'______'):x[1]==='mercado'?(x[4]||''):(x[4]?'Personal: '+x[4]:'');
+      h+='<tr><td class="c-'+x[1]+'">'+ICON[x[1]]+(i+1)+'</td><td>'+e(x[2])+'</td><td>'+e(x[3])+'</td><td>'+e(dato)+'</td><td>'+(x[0]?ICON[x[1]]+x[0]:'')+'</td><td></td></tr>';
+    });
+    h+='</table>';
+  } else h+='<div class="fuente">INEGI no tiene establecimientos registrados en esta manzana: anota los que encuentres.</div>';
+  h+='<div class="fuente">Fuentes: INEGI, Marco Geoestadístico 2025 (manzana y calles), DENUE 2025 y Censo de Población y Vivienda 2020. Los datos del censo son de toda la manzana, no de cada casa. '
+    +'Familias de población abierta estimadas: '+v(m.fam)+'.</div></section>';
+  return h;
+}
+function posterior(m){
+  var h='',n=m.filas,pag=Math.ceil(n/D.filas);
+  for(var p=0;p<pag;p++){
+    h+='<section class="hoja reverso" data-id="'+e(m.id)+'" data-u="'+m.u+'" data-c="'+m.cuad+'"><div class="cab"><div><h1>Censo poblacional · Manzana '+e(m.etq)+'</h1><div class="lugar">Cara posterior'+(pag>1?' · hoja '+(p+1)+' de '+pag:'')+'</div></div>'
+      +'<div class="clave">Clave del AGEB: <b>'+e(D.clave)+'</b><br>No. de manzana: <b>'+e(m.id)+'</b><br>No. de viviendas: <span class="linea">&nbsp;</span></div></div>';
+    h+='<table class="censo"><tr><th>N.º casa</th><th style="width:34%">Nombre del responsable</th><th>Integrantes</th><th>Sin seg.</th><th>IMSS</th><th>ISSSTE</th><th>ISSEMYM</th><th>IMSS-Bienestar (S.P.)</th><th>Otra</th><th style="width:20%">Riesgos / observaciones</th></tr>';
+    for(var i=p*D.filas+1;i<=Math.min(n,(p+1)*D.filas);i++)h+='<tr><td class="n">'+i+'</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+    h+='</table><div class="fuente">Marca con ✗ la derechohabiencia de cada casa. La casa sin seguridad social va en rojo en el croquis y la que tiene seguridad social en verde. Estos datos son nominales: la hoja llena se resguarda en la unidad.</div></section>';
+  }
+  return h;
+}
+var cont=document.getElementById('hojas');
+cont.innerHTML=D.manzanas.map(function(m){return frontal(m)+posterior(m);}).join('');
+var selU=document.getElementById('fU'),selC=document.getElementById('fC'),inp=document.getElementById('fM'),rev=document.getElementById('fR'),cnt=document.getElementById('cnt');
+function rango(t){
+  t=(t||'').trim();if(!t)return null;var ok={};
+  t.split(/[ ,;]+/).forEach(function(p){
+    var m=p.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(m){for(var i=+m[1];i<=+m[2];i++)ok[i]=1;}else if(/^\d+$/.test(p))ok[+p]=1;else ok[p.toLowerCase()]=1;
+  });return ok;
+}
+function filtrar(){
+  var u=selU.value,c=selC.value,r=rango(inp.value),n=0;
+  document.querySelectorAll('.hoja').forEach(function(s){
+    var id=s.dataset.id,num=parseInt(id.split('-').pop(),10);
+    var ok=(!u||s.dataset.u===u)&&(!c||s.dataset.c===c)&&(!r||r[num]||r[id.toLowerCase()]);
+    if(s.classList.contains('reverso')&&!rev.checked)ok=false;
+    s.classList.toggle('oculta',!ok);if(ok&&s.classList.contains('frente'))n++;
+  });
+  cnt.textContent=n;
+}
+[selU,selC,rev].forEach(function(x){x.addEventListener('change',filtrar);});inp.addEventListener('input',filtrar);
+filtrar();
+if(location.hash){var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)setTimeout(function(){t.scrollIntoView();},50);}
+})();
+</script>
+</body></html>

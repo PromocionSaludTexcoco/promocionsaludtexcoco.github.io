@@ -42,6 +42,7 @@
     { page: 'promocion', label: 'Promoción de la Salud', items: [
       ['determinantes', 'Determinantes Sociales'],
       ['paquete-garantizado.html', 'Paquete Garantizado'],
+      ['territorio.html', 'Territorio y Croquis AGEB'],
       ['material',      'Material Educativo'],
       ['campanas',      'Campañas'],
       ['estilos',       'Estilos de Vida'],
@@ -110,6 +111,7 @@
 ${NAV_MENUS.map(dropdown).join('')}
 
         <a href="biblioteca.html"  class="nav-link" data-page="biblioteca">Biblioteca</a>
+        <a href="territorio.html"  class="nav-link" data-page="territorio">Territorio</a>
         <a href="reportes.html"    class="nav-link" data-page="reportes">Reportes</a>
         <a href="directorio.html"  class="nav-link" data-page="directorio">Directorio</a>
       </nav>

@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AGEB 165-6 · Chimalhuacán</title><style>
+@page{size:letter portrait;margin:12mm}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#1b1b1b;margin:0;background:#f3efe8}
+.barra{position:sticky;top:0;z-index:20;background:#6E1727;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.barra a,.barra button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 11px;font:600 13px inherit;cursor:pointer;text-decoration:none}
+.barra button.pri,.barra a.pri{background:#B78D55;border-color:#B78D55;color:#1b1b1b;font-weight:700}
+.barra input{border:none;border-radius:8px;padding:7px 10px;font:600 13px inherit;width:130px;color:#1b1b1b}
+.ficha{max-width:216mm;margin:8px auto 0;background:#fff;border:2px solid #8A1E32;border-radius:10px;padding:10px 14px;display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ficha.on{display:flex}
+.ficha b{color:#8A1E32;font-size:15px}
+.ficha button{background:#8A1E32;color:#fff;border:none;border-radius:8px;padding:7px 12px;font:700 13px inherit;cursor:pointer}
+.ficha button.sec{background:#f0ece7;color:#2d2926}
+.visor{overflow:auto;border:1pt solid #ccc;border-radius:4pt;background:#fff}
+.visor svg{width:100%;height:auto;max-height:172mm;display:block;border:none;transition:transform .12s;transform-origin:top left}
+.hoja{background:#fff;width:min(216mm,100%);min-height:279mm;margin:10px auto;padding:12mm;box-shadow:0 2px 10px #0002;page-break-after:always}
+@media screen and (max-width:720px){table{display:block;overflow-x:auto;max-width:100%}}
+@media (max-width:720px){.hoja{padding:12px;min-height:auto;margin:6px auto}.campos{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}.hoja{margin:0;box-shadow:none;width:auto;min-height:auto;padding:0}.no-print{display:none!important}.visor{overflow:visible;border:1pt solid #ccc}.visor svg{transform:none!important;width:100%!important}}
+h1{font-size:20pt;margin:0;color:#8A1E32}
+h1 small{font-size:11pt;color:#555;font-weight:600;margin-left:6pt}
+h2{font-size:11.5pt;color:#8A1E32;margin:9pt 0 3pt}
+.sub{font-size:9pt;color:#555;margin:3pt 0 6pt}
+.clave{display:inline-block;background:#FFF6B3;border:1.2pt solid #9a8a2a;padding:3pt 8pt;font-size:9.5pt;margin:3pt 0 5pt}
+.kpi{display:flex;gap:5pt;margin-bottom:6pt;flex-wrap:wrap}
+.kpi div{flex:1 1 90px;border:1.5pt solid #B78D55;border-radius:6pt;padding:3pt 7pt}
+.kpi b{display:block;font-size:14pt}
+.kpi span{font-size:8pt;color:#555}
+.ag{fill:none;stroke:#8A1E32;stroke-width:3;vector-effect:non-scaling-stroke}
+.mz{fill:#efe6d6;stroke:#555;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer}
+.mz:hover{fill:#e4cfa8}
+.mz.vacia{fill:#fff;stroke-dasharray:3 2}
+.mz.sel{fill:#FDE68A;stroke:#8A1E32;stroke-width:2.2}
+.mz.rec{fill:#BBF7D0;stroke:#166534;stroke-width:1.2}
+.ver-univ .mz.u1{fill:#fde68a}.ver-univ .mz.u2{fill:#bfdbfe}.ver-univ .mz.u3{fill:#bbf7d0}.ver-univ .mz.u4{fill:#fecaca}.ver-univ .mz.u5{fill:#ddd6fe}.ver-univ .mz.u6{fill:#fed7aa}.ver-univ .mz.u7{fill:#a5f3fc}.ver-univ .mz.u8{fill:#f5d0fe}
+.vias .via{fill:none;stroke:#64748b;stroke-width:.9;stroke-opacity:.55;vector-effect:non-scaling-stroke;pointer-events:none}
+.cols .col{fill:none;stroke:#7c3aed;stroke-width:1.4;stroke-dasharray:5 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.barr{fill:none;vector-effect:non-scaling-stroke}
+.barr.rio{stroke:#2563eb;stroke-width:2.2;stroke-dasharray:7 3}
+.barr.canal{stroke:#0284c7;stroke-width:1.8}
+.barr.tren{stroke:#111;stroke-width:2.4;stroke-dasharray:2 4}
+.barr.carr{stroke:#9ca3af;stroke-width:3.2;stroke-opacity:.8}
+.barr.agua{fill:#bfdbfe;stroke:#2563eb;stroke-width:1}
+.cuad{fill:none;stroke:#8A1E32;stroke-width:1.3;stroke-dasharray:9 5;vector-effect:non-scaling-stroke;pointer-events:none}
+.refp{fill:#fff;stroke:#8A1E32;stroke-width:2;vector-effect:non-scaling-stroke}
+.qn circle{fill:#fff;stroke:#8A1E32;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.qn text,.sol text{text-anchor:middle;dominant-baseline:central;font-weight:800;fill:#8A1E32}
+.sol text{fill:#b45309}
+.lpr circle{fill:#111}.lpr text{dominant-baseline:central;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:.3em}
+.rot-vias text{text-anchor:middle;dominant-baseline:central;fill:#334155;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:.28em;pointer-events:none}
+.rot-cols text{text-anchor:middle;dominant-baseline:central;fill:#5b21b6;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:.3em;pointer-events:none}
+.et text{text-anchor:middle;dominant-baseline:central;font-weight:700;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:.25em;pointer-events:none}
+.sits text{text-anchor:middle;dominant-baseline:central;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:.3em}
+.sin-vias .vias,.sin-vias .rot-vias{display:none}
+.sin-sitios .sits{display:none}
+.esc rect,.norte path{fill:#111}
+.esc text,.norte text{text-anchor:middle;font-weight:700}
+.ley{font-size:8pt;color:#444;margin-top:4pt;display:flex;gap:4pt 11pt;flex-wrap:wrap}
+.ley i{display:inline-block;width:12pt;height:9pt;border:1pt solid #555;vertical-align:middle;margin-right:3pt}
+.ley b{font-weight:800}
+.campos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3pt 14pt;font-size:8.5pt;margin-top:6pt}
+.campos div{border-bottom:1pt solid #999;padding:7pt 0 2pt}
+table{width:100%;border-collapse:collapse;font-size:8.5pt;margin-top:4pt}
+th{background:#8A1E32;color:#fff;font-size:7.5pt;padding:3pt;border:1pt solid #8A1E32}
+td{border:1pt solid #bbb;padding:0 4pt;height:18pt}
+td.n{text-align:center;font-weight:700}
+td.v{text-align:right}
+tr.vacia td{color:#999}
+tr.grupo td{background:#f3ece1;font-weight:700;color:#8A1E32;height:auto;padding:3pt 4pt}
+.sit td{height:auto;padding:2pt 4pt;vertical-align:top}
+tr.sel-fila td{background:#FEF3C7}
+tr.rec-fila td{background:#DCFCE7}
+.fuente{font-size:7.5pt;color:#666;margin-top:5pt}
+.c-salud{fill:#b91c1c;color:#b91c1c}.c-farmacia{fill:#db2777;color:#db2777}.c-escuela{fill:#1d4ed8;color:#1d4ed8}
+.c-industria{fill:#4b5563;color:#4b5563}.c-mercado{fill:#c2410c;color:#c2410c}.c-veterinario{fill:#15803d;color:#15803d}
+.c-iglesia{fill:#6d28d9;color:#6d28d9}.c-gobierno{fill:#0e7490;color:#0e7490}.c-referencia{fill:#57534e;color:#57534e}
+.c-comercio{fill:#a16207;color:#a16207}
+</style></head><body data-ageb="031-165-6"><div class="barra no-print"><a href="../territorio.html">← Territorio AGEB</a><input id="inpBuscar" type="search" placeholder="Manzana (ej. 12)" aria-label="Buscar manzana"><button type="button" id="zMas">Zoom +</button><button type="button" id="zMenos">Zoom −</button><button type="button" id="zReset">Ajustar</button><button type="button" id="btnVias">Ocultar calles</button><button type="button" id="btnUniv">Ver universos</button><a class="pri" href="031-165-6-manzanero.html">Croquis manzanero →</a><button type="button" class="pri" onclick="window.print()">Imprimir / PDF</button></div><div id="fichaMza" class="ficha no-print"><span id="fichaTxt"></span><div><button type="button" id="btnRec">Marcar recorrida</button> <a id="lnkMz" data-base="031-165-6-manzanero.html" href="031-165-6-manzanero.html" class="sec" style="padding:7px 10px">Hoja manzanera</a> <button type="button" id="btnCerrarF" class="sec">Cerrar</button></div></div><section class="hoja"><h1>AGEB 165-6 <small>Croquis general · Chimalhuacán · Chimalhuacán</small></h1><div class="clave">Clave del AGEB: <b>150310001-165-6</b> · Número de manzanas: <b>2</b> · Punto de referencia: <b>centro de la AGEB</b></div><div class="sub">Manzanas identificadas, vialidades, cuadrantes y sitios de interés (INEGI) · Unidad: SAN AGUSTÍN ATLAPULCO. Toca una manzana en pantalla para consultarla o abrir su hoja manzanera; imprime en carta para campo.</div><div class="kpi"><div><b>2</b><span>manzanas (INEGI 2025)</span></div><div><b>23</b><span>viviendas habitadas (2020)</span></div><div><b>70</b><span>habitantes (2020)</span></div><div><b>9</b><span>familias de población abierta (est.)</span></div><div><b>1</b><span>universo de ~500 familias</span></div><div><b>0</b><span>sitios del manual</span></div><div class="no-print"><b id="cntRec">0</b><span>recorridas (en este equipo)</span></div></div><div class="visor"><svg id="croquisSvg" viewBox="0 0 148 172" xmlns="http://www.w3.org/2000/svg"><path class="ag" d="M134.5 58.5L96.1 116.2L63.3 159.0L39.9 142.7L83.2 91.4L5.7 65.8L12.0 49.7L30.3 16.9L70.8 26.9L101.6 40.2L134.5 58.5Z"/><path class="mz u1" data-mza="001" data-etq="1" data-viv="14" data-pob="50" data-u="1" data-c="4" d="M106.4 47.4L95.1 65.4L16.4 46.8L29.1 24.3L75.4 33.2L106.4 47.4Z"><title>Manzana 001: 14 viviendas, 50 hab. · cuadrante 4 · universo U1</title></path><path class="mz u1" data-mza="002" data-etq="2" data-viv="9" data-pob="20" data-u="1" data-c="2" d="M112.8 50.0L127.6 61.0L62.5 155.3L48.8 142.9L88.9 89.7L16.6 68.5L21.7 55.0L97.5 72.3L112.8 50.0Z"><title>Manzana 002: 9 viviendas, 20 hab. · cuadrante 2 · universo U1</title></path><g class="esc"><rect x="49" y="165" width="50" height="1.0"/><text x="74" y="164" font-size="2.6">50 m</text></g><g class="norte"><path d="M6 12L8 6L10 12L8 10Z"/><text x="8" y="15" font-size="2.8">N</text></g><g id="capaVias" class="vias"><path class="via" d="M213.8 -162.4L158.6 -61.2L122.1 2.7"><title>Calle Humberto Gutiérrez</title></path><path class="via" d="M134.5 58.5L111.7 45.9"><title>Calle 2 de Marzo</title></path><path class="via" d="M70.8 26.9L30.3 16.9"><title>Calle 2 de Marzo</title></path><path class="via" d="M111.4 -46.6L70.8 26.9"><title>Calle Margarita Maza</title></path><path class="via" d="M101.6 40.2L122.1 2.7"><title>Calle Humberto Gutiérrez</title></path><path class="via" d="M111.7 45.9L96.2 68.8L12.0 49.7"></path><path class="via" d="M30.3 16.9L149.5 -187.0"><title>Calle Herreros</title></path><path class="via" d="M101.6 40.2L70.8 26.9"><title>Calle 2 de Marzo</title></path><path class="via" d="M122.1 2.7L111.4 -46.6"><title>Calle 2 de Marzo</title></path><path class="via" d="M160.9 134.8L117.5 160.8"><title>Calle Gorrión</title></path><path class="via" d="M59.9 163.5L63.3 159.0L96.1 116.2"><title>Calle Las Águilas</title></path><path class="via" d="M96.1 116.2L98.6 112.5L134.5 58.5"><title>Calle Las Águilas</title></path><path class="via" d="M12.0 49.7L30.3 16.9"></path><path class="via" d="M134.5 58.5L169.3 -11.5"><title>Calle Las Águilas</title></path><path class="via" d="M59.9 163.5L77.0 191.1"><title>Calle Condor</title></path><path class="via" d="M97.2 227.7L179.5 169.6"><title>Calle Colibrí</title></path><path class="via" d="M-2.9 253.5L59.9 163.5"><title>Calle Las Águilas</title></path><path class="via" d="M77.0 191.1L117.5 160.8"><title>Calle Gorrión</title></path><path class="via" d="M117.5 160.8L96.1 116.2"><title>Calle Minas</title></path><path class="via" d="M111.7 45.9L101.6 40.2"><title>Calle 2 de Marzo</title></path><path class="via" d="M-35.4 230.6L39.9 142.7"></path><path class="via" d="M39.9 142.7L63.3 159.0"></path></g><g class="cuads"><path class="cuad" d="M70 0V172M0 74H148"/><circle class="refp" cx="70" cy="74" r="1.8"><title>Punto de referencia: centro de la AGEB</title></circle><g class="qn"><circle cx="140" cy="9" r="3.0"/><text x="140" y="9" font-size="3.7">1</text></g><g class="qn"><circle cx="140" cy="163" r="3.0"/><text x="140" y="163" font-size="3.7">2</text></g><g class="qn"><circle cx="9" cy="163" r="3.0"/><text x="9" y="163" font-size="3.7">3</text></g><g class="qn"><circle cx="19" cy="9" r="3.0"/><text x="19" y="9" font-size="3.7">4</text></g><g class="sol"><text x="144" y="71" font-size="4.9">☀</text><text x="144" y="76" font-size="1.9">Oriente</text></g></g><g id="capaRotVias" class="rot-vias"><text x="117" y="85" font-size="1.9">Calle Las Águilas</text><text x="139" y="148" font-size="1.9">Calle Gorrión</text><text x="107" y="139" font-size="1.9">Calle Minas</text><text x="112" y="21" font-size="1.9">Calle Humberto Gutiérrez</text><text x="51" y="22" font-size="1.9">Calle 2 de Marzo</text></g><g class="et"><text x="61" y="45" font-size="4.3">1</text><text x="76" y="90" font-size="4.3">2</text></g></svg></div><div class="ley"><span><i style="background:#efe6d6"></i>manzana con viviendas (2020)</span><span><i style="background:#fff;border-style:dashed"></i>sin viviendas o sin dato</span><span><i style="border:2pt solid #8A1E32"></i>límite del AGEB</span><span><i style="border:none;border-top:2pt solid #64748b;height:0"></i>vialidades</span><span><i style="border:none;border-top:2pt dashed #8A1E32;height:0"></i>cuadrantes 1 a 4 desde el punto de referencia (sentido de las manecillas del reloj)</span></div><div class="campos"><div>Unidad de salud:</div><div>TAPS / Cuidadora(s):</div><div>Fecha de elaboración:</div><div>Viviendas encontradas:</div><div>Viviendas deshabitadas:</div><div>Familias en riesgo:</div></div><div class="fuente">Fuente: INEGI, Marco Geoestadístico 2025 (AGEB, manzanas, vialidades, servicios y barreras), DENUE 2025 y Censo de Población y Vivienda 2020. 0 manzanas sin dato censal. Generado el 16/12/2026 para la Coordinación de Promoción de la Salud, JS XIX Texcoco.</div></section><section class="hoja"><h1>AGEB 165-6 <small>Sitios de interés · Chimalhuacán</small></h1><table><tr><th>#</th><th style="width:34%">Sitio</th><th>Tipo</th><th>Manzana</th><th>Cuad.</th><th>Dato del manual</th><th>✓ / ✗</th></tr><tr class="grupo"><td colspan="7">Universos sugeridos de ~500 familias de población abierta (referencia para revisar con la coordinación; no mueve AGEB ni personal)</td></tr><tr class="sit"><td class="n">U1</td><td colspan="2">2 manzanas · 9 familias</td><td colspan="4">002, 001</td></tr><tr class="grupo"><td colspan="7">Comercios, servicios, farmacias y talleres registrados en el DENUE (van con nombre en el croquis manzanero de cada manzana)</td></tr><tr class="sit"><td></td><td colspan="6">1 comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas</td></tr></table><div class="fuente">Escuelas, industrias, clínicas públicas y privadas, consultorios veterinarios, mercados y tianguis, iglesias y barreras naturales, como pide el manual. Fuentes: INEGI, DENUE 2025 y Marco Geoestadístico 2025; unidades del catálogo JST. Marca ✓ si el sitio sigue ahí o ✗ si ya no, y anota el número de alumnos o trabajadores que te informen.</div></section><section class="hoja"><h1>AGEB 165-6 <small>Registro de manzanas · Chimalhuacán</small></h1><table><tr><th>Manzana</th><th>Cuad.</th><th>Univ.</th><th>Viv. hab.<br>2020</th><th>Habitantes<br>2020</th><th>Familias<br>pobl. abierta</th><th>Sitios<br>INEGI</th><th>Viviendas<br>encontradas</th><th>Familias<br>registradas</th><th>1.ª visita</th><th>2.ª visita</th><th style="width:20%">Riesgos / observaciones</th></tr><tr data-mza="001"><td class="n">001</td><td class="n">4</td><td class="n">U1</td><td class="v">14</td><td class="v">50</td><td class="v">6</td><td class="v"></td><td></td><td></td><td></td><td></td><td></td></tr><tr data-mza="002"><td class="n">002</td><td class="n">2</td><td class="n">U1</td><td class="v">9</td><td class="v">20</td><td class="v">4</td><td class="v">1</td><td></td><td></td><td></td><td></td><td></td></tr></table><div class="fuente">Viviendas y habitantes: Censo de Población y Vivienda 2020 (INEGI); en blanco cuando INEGI no publica el dato. Familias de población abierta = viviendas habitadas × proporción sin derechohabiencia de la AGEB (estimación). Sitios INEGI: establecimientos del DENUE y de la cartografía en la manzana. Las demás columnas las llena el TAPS o la Cuidadora en campo.</div></section>
+<script>
+(function(){
+  var svg=document.getElementById('croquisSvg'),key='ageb_rec_'+document.body.dataset.ageb;
+  var rec={};try{rec=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+  var zoom=1,selMza='';
+  function guardar(){try{localStorage.setItem(key,JSON.stringify(rec));}catch(e){}}
+  function pintarRec(){
+    var n=0;
+    document.querySelectorAll('.mz').forEach(function(p){
+      var id=p.dataset.mza,on=!!rec[id];if(on)n++;
+      p.classList.toggle('rec',on);
+    });
+    document.querySelectorAll('tr[data-mza]').forEach(function(tr){tr.classList.toggle('rec-fila',!!rec[tr.dataset.mza]);});
+    var c=document.getElementById('cntRec');if(c)c.textContent=n;
+  }
+  function seleccionar(p){
+    if(!p)return;
+    document.querySelectorAll('.mz.sel').forEach(function(x){x.classList.remove('sel');});
+    document.querySelectorAll('tr.sel-fila').forEach(function(x){x.classList.remove('sel-fila');});
+    p.classList.add('sel');selMza=p.dataset.mza;
+    var tr=document.querySelector('tr[data-mza="'+selMza+'"]');if(tr)tr.classList.add('sel-fila');
+    var viv=p.dataset.viv===''?'sin dato':p.dataset.viv,pob=p.dataset.pob===''?'sin dato':p.dataset.pob;
+    document.getElementById('fichaTxt').innerHTML='<b>Manzana '+selMza+'</b> · '+viv+' viviendas habitadas · '+pob+' habitantes (Censo 2020)'
+      +(p.dataset.c?' · cuadrante '+p.dataset.c:'')+(p.dataset.u?' · universo U'+p.dataset.u:'');
+    var b=document.getElementById('btnRec');
+    b.textContent=rec[selMza]?'Quitar marca recorrida':'Marcar recorrida';
+    var h=document.getElementById('lnkMz');if(h)h.href=h.dataset.base+'#'+encodeURIComponent(selMza);
+    document.getElementById('fichaMza').classList.add('on');
+  }
+  document.querySelectorAll('.mz').forEach(function(p){p.addEventListener('click',function(){seleccionar(p);});});
+  document.getElementById('btnRec').addEventListener('click',function(){
+    if(!selMza)return;if(rec[selMza])delete rec[selMza];else rec[selMza]=1;
+    guardar();pintarRec();
+    this.textContent=rec[selMza]?'Quitar marca recorrida':'Marcar recorrida';
+  });
+  document.getElementById('btnCerrarF').addEventListener('click',function(){
+    document.getElementById('fichaMza').classList.remove('on');
+    document.querySelectorAll('.mz.sel').forEach(function(x){x.classList.remove('sel');});
+  });
+  document.getElementById('inpBuscar').addEventListener('input',function(){
+    var q=this.value.trim().replace(/^0+/,'');if(!q)return;
+    var p=Array.prototype.find.call(document.querySelectorAll('.mz'),function(x){
+      var m=x.dataset.mza.replace(/^0+/,''),e=x.dataset.etq.replace(/^0+/,'');
+      return m===q||e===q||x.dataset.mza.toLowerCase().indexOf(q.toLowerCase())!==-1;
+    });
+    if(p){seleccionar(p);p.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});}
+  });
+  function aplicarZoom(){svg.style.width=(zoom*100)+'%';svg.style.maxHeight=zoom>1?'none':'172mm';}
+  document.getElementById('zMas').addEventListener('click',function(){zoom=Math.min(3.5,+(zoom+0.5).toFixed(1));aplicarZoom();});
+  document.getElementById('zMenos').addEventListener('click',function(){zoom=Math.max(1,+(zoom-0.5).toFixed(1));aplicarZoom();});
+  document.getElementById('zReset').addEventListener('click',function(){zoom=1;aplicarZoom();});
+  document.getElementById('btnVias').addEventListener('click',function(){
+    var off=svg.classList.toggle('sin-vias');this.textContent=off?'Mostrar calles':'Ocultar calles';
+  });
+  var bs=document.getElementById('btnSit');if(bs)bs.addEventListener('click',function(){
+    var off=svg.classList.toggle('sin-sitios');this.textContent=off?'Mostrar sitios':'Ocultar sitios';
+  });
+  var bu=document.getElementById('btnUniv');if(bu)bu.addEventListener('click',function(){
+    var on=svg.classList.toggle('ver-univ');this.textContent=on?'Quitar universos':'Ver universos';
+  });
+  pintarRec();
+})();
+</script>
+</body></html>

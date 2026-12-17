@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Croquis manzanero · AGEB 022-7 · Atenco</title><style>
+@page{size:letter portrait;margin:10mm}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#1b1b1b;margin:0;background:#f3efe8}
+.barra{position:sticky;top:0;z-index:20;background:#6E1727;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.barra a,.barra button,.barra select{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 11px;font:600 13px inherit;cursor:pointer;text-decoration:none}
+.barra select option{color:#1b1b1b}
+.barra button.pri{background:#B78D55;border-color:#B78D55;color:#1b1b1b;font-weight:700}
+.barra input[type=search]{border:none;border-radius:8px;padding:7px 10px;font:600 13px inherit;width:150px;color:#1b1b1b}
+.barra label{font-size:13px;display:flex;align-items:center;gap:4px}
+.aviso{max-width:216mm;margin:8px auto;background:#fff;border-left:4px solid #B78D55;padding:8px 12px;font-size:13px}
+.hoja{scroll-margin-top:130px;background:#fff;width:min(216mm,100%);margin:10px auto;padding:9mm;box-shadow:0 2px 10px #0002;break-after:page;page-break-after:always}
+.oculta{display:none!important}
+.cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.cab h1{font-size:17pt;margin:0;color:#8A1E32}
+.cab .lugar{font-size:9pt;color:#444;margin-top:2pt}
+.clave{background:#FFF6B3;border:1.5pt solid #9a8a2a;padding:5pt 9pt;font-size:10pt;line-height:1.55;min-width:62mm}
+.clave b{font-size:11.5pt}
+.linea{display:inline-block;min-width:16mm;border-bottom:1pt solid #333;text-align:center}
+.datos{display:grid;grid-template-columns:repeat(4,1fr);gap:2pt 10pt;font-size:8.5pt;margin:6pt 0}
+.datos div{border-bottom:1pt solid #aaa;padding:5pt 0 1pt}
+.dibujo{border:1pt solid #999;border-radius:3pt;position:relative}
+.dibujo .norte{position:absolute;top:4pt;left:6pt;text-align:center;font:800 10pt inherit;line-height:1}
+.dibujo .norte b{display:block;font-size:16pt}
+.dibujo svg{width:100%;height:118mm;display:block}
+.mzp{fill:#fbf7ef;stroke:#222;stroke-width:2;vector-effect:non-scaling-stroke}
+.calle{font-weight:700;fill:#334155;text-anchor:middle;dominant-baseline:central}
+.part{fill:#8A1E32}
+.part-t{fill:#8A1E32;font-weight:700}
+.st{dominant-baseline:central;text-anchor:middle;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:.3em}
+.ley{font-size:8pt;color:#333;display:flex;flex-wrap:wrap;gap:4pt 12pt;margin:4pt 0}
+.ley i{display:inline-block;width:10pt;height:9pt;vertical-align:middle;margin-right:3pt;border:1pt solid #333}
+h2{font-size:10.5pt;margin:7pt 0 3pt;color:#8A1E32}
+table{width:100%;border-collapse:collapse;font-size:8pt}
+th{background:#8A1E32;color:#fff;padding:3pt;border:1pt solid #8A1E32;font-size:7.5pt}
+td{border:1pt solid #bbb;padding:1pt 3pt;vertical-align:top}
+.ref td{text-align:center}
+.censo td{height:17pt}
+.censo td.n{text-align:center;font-weight:700;width:9mm}
+.chk{width:13mm}
+.fuente{font-size:7pt;color:#666;margin-top:4pt}
+.c-salud{fill:#b91c1c;color:#b91c1c}.c-farmacia{fill:#db2777;color:#db2777}.c-escuela{fill:#1d4ed8;color:#1d4ed8}
+.c-industria{fill:#4b5563;color:#4b5563}.c-mercado{fill:#c2410c;color:#c2410c}.c-veterinario{fill:#15803d;color:#15803d}
+.c-iglesia{fill:#6d28d9;color:#6d28d9}.c-gobierno{fill:#0e7490;color:#0e7490}.c-referencia{fill:#57534e;color:#57534e}
+.c-comercio{fill:#a16207;color:#a16207}
+@media (max-width:720px){.hoja{padding:12px}.datos{grid-template-columns:1fr 1fr}.dibujo svg{height:auto;aspect-ratio:4/3}
+ table{display:block;overflow-x:auto;max-width:100%}}
+@media print{body{background:#fff}.hoja{margin:0;box-shadow:none;width:auto;padding:0}.no-print{display:none!important}}
+</style></head><body><div class="barra no-print"><a href="011-022-7.html">← Croquis general de la AGEB</a><select id="fU" aria-label="Universo"><option value="">Todos los universos</option><option value="1">Universo U1</option></select><select id="fC" aria-label="Cuadrante"><option value="">Todos los cuadrantes</option><option value="1">Cuadrante 1 (NE)</option><option value="2">Cuadrante 2 (SE)</option><option value="3">Cuadrante 3 (SO)</option><option value="4">Cuadrante 4 (NO)</option></select><input id="fM" type="search" placeholder="Manzanas: 1-10, 15" aria-label="Manzanas"><label><input type="checkbox" id="fR" checked> Cara posterior (censo)</label><span><b id="cnt">0</b> manzanas</span><button type="button" class="pri" onclick="window.print()">Imprimir / PDF</button></div><div class="aviso no-print"><b>Croquis manzanero · AGEB 022-7</b> · Atenco · 3 manzanas. Filtra por universo, cuadrante o número de manzana e imprime solo lo que vas a levantar. Cada manzana lleva su cara frontal (croquis) y su cara posterior (censo poblacional).</div><main id="hojas"></main><script type="application/json" id="datos">{"clave":"150110002-022-7","municipio":"Atenco","localidad":"San Cristóbal Nexquipayac","unidad":"SN CRISTÓBAL NEXQUIPAYAC","filas":26,"iconos":{"salud":"✚","farmacia":"+","escuela":"▲","industria":"■","mercado":"◆","veterinario":"♣","iglesia":"✝","gobierno":"★","referencia":"●","comercio":"·"},"categorias":{"salud":"Clínicas y servicios de salud","farmacia":"Farmacias","escuela":"Escuelas y guarderías","industria":"Industrias","mercado":"Mercados y tianguis","veterinario":"Consultorios veterinarios","iglesia":"Iglesias y templos","gobierno":"Oficinas públicas","referencia":"Otros puntos de referencia","comercio":"Comercios y servicios"},"manzanas":[{"id":"001","etq":"1","loc":"0002","cuad":2,"u":1,"w":310.8,"h":345.5,"d":"M84.6 210.2L103.2 216.5L104.9 211.6L88.0 205.9L124.7 128.7L151.4 142.1L153.5 139.2L126.2 125.4L132.8 111.1L148.4 64.7L166.8 0.0L231.6 27.0L192.9 109.4L200.0 113.0L238.6 29.9L310.8 69.7L288.4 120.7L227.1 92.7L223.5 99.0L285.8 126.7L272.5 157.0L232.2 227.1L190.7 296.0L111.1 267.8L109.5 271.6L188.6 300.2L168.5 338.3L93.7 337.6L78.0 340.0L90.4 308.1L87.4 306.6L73.5 340.4L26.5 345.5L0.0 339.7L16.4 285.7L55.0 297.4L62.4 279.4L58.7 277.8L52.4 292.1L18.0 281.4L38.0 217.6L74.2 230.1L84.6 210.2Z","p":[166.8,0.0],"calles":{"norte":["Calle Del Recuerdo","Privada Dolores","Calle Clara Córdova"],"sur":["Avenida Dolores"],"poniente":["Calle De las Salinas","Privada de las Salinas"]},"col":"","ref":{"pob":448,"viv":126,"vivh":106,"hog":106,"sin":173,"imss":125,"issste":14,"issemym":5,"bien":129,"otra":4,"p0a2":25,"p60":38,"disc":24,"mef":123,"piso":3,"nodren":null,"aguafv":null},"fam":34,"filas":145,"s":[[1,"salud","OPTICA BIYON","Otro consultorio (psicología, optometría, terapia)","0 a 5 personas",169.1,337.0],[0,"comercio","DIVINO NIÑO JESUS","Comercio al por menor de paletas de hielo y helados","0 a 5 personas",228.5,25.7],[0,"comercio","MISCELANEA BELEN","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",251.6,193.3],[0,"comercio","MISCELANEA MONY","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",2.9,330.3],[0,"comercio","PAPELERIA LA CHIQUITA","Comercio al por menor de artículos de papelería","0 a 5 personas",162.8,14.2],[0,"comercio","TIENDA DE REGALOS SIN NOMBRE","Comercio al por menor de regalos","0 a 5 personas",156.5,36.2]],"refloc":""},{"id":"002","etq":"2","loc":"0002","cuad":1,"u":1,"w":146.1,"h":240.7,"d":"M146.1 17.5L139.1 44.8L123.9 96.7L113.1 125.8L58.6 240.7L33.8 231.0L85.7 115.7L82.2 114.4L79.0 113.1L26.1 227.6L0.0 217.3L31.4 153.8L66.6 79.0L80.1 43.4L87.1 0.0L146.1 17.5Z","p":[87.1,0.0],"calles":{"norte":["Calle Bugambilias","Calle Gonzalo López Cid"],"sur":["Calle Del Recuerdo","Privada Cipreses","Calle De las Salinas"]},"col":"","ref":{"pob":169,"viv":47,"vivh":39,"hog":39,"sin":57,"imss":40,"issste":17,"issemym":4,"bien":53,"otra":0,"p0a2":7,"p60":11,"disc":12,"mef":51,"piso":0,"nodren":0,"aguafv":0},"fam":13,"filas":55,"s":[[0,"comercio","ABARROTES LAS GEMELAS","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",62.9,232.0],[0,"comercio","ESTETICA UNISEX NORMA","Salones y clínicas de belleza y peluquerías","0 a 5 personas",69.8,218.0],[0,"comercio","TIENDA LA PEQUEÑA TIENDA","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",109.9,133.0],[0,"comercio","TLAPALERIA Y MATERIALES PARA CONSTRUCCION CASA NOPALTITLA","Comercio al por menor en ferreterías y tlapalerías","0 a 5 personas",124.6,94.2]],"refloc":""},{"id":"003","etq":"3","loc":"0002","cuad":3,"u":1,"w":440.7,"h":516.9,"d":"M70.7 305.5L0.0 278.6L27.9 248.0L82.1 268.3L84.8 263.8L31.8 243.8L69.5 201.6L153.4 232.1L155.5 227.3L74.2 197.0L122.6 146.8L225.3 185.7L227.7 180.0L127.0 140.9L254.8 0.0L406.5 45.4L401.7 69.4L369.8 168.9L354.0 215.3L360.9 218.4L407.6 74.8L413.8 46.3L440.2 52.8L440.7 72.3L434.9 97.2L417.1 142.0L396.8 186.3L356.6 269.9L346.4 265.9L343.7 273.8L379.0 284.2L359.6 347.7L308.8 331.9L305.6 340.7L357.0 357.5L339.2 419.2L368.2 423.5L397.1 426.4L383.7 462.9L375.7 479.8L362.8 475.8L350.1 476.2L320.5 498.5L288.1 514.0L264.8 516.7L293.8 429.4L289.9 382.4L283.3 385.1L288.4 429.5L285.3 439.2L197.3 412.8L211.7 394.8L224.6 373.3L220.6 369.9L200.7 399.6L168.8 434.2L173.0 437.6L193.6 417.6L283.8 443.9L259.6 516.9L223.2 514.6L106.6 488.9L136.6 448.3L162.2 400.7L152.0 349.3L167.7 345.6L180.6 340.7L201.1 324.0L218.6 296.6L220.1 290.6L173.1 271.6L169.9 279.7L208.0 296.0L197.5 312.2L179.6 328.9L162.2 338.0L145.3 339.7L77.3 311.5L99.6 280.9L94.3 278.0L70.7 305.5Z","p":[254.8,0.0],"calles":{"norte":["Calle Canal Nexquipayac","Calle Clara Córdoba","Calle Gonzalo López Cid"],"sur":["Calle Zamora","Calle 15 de Octubre","Calle De las Salinas"],"oriente":["Calle Bugambilias","Privada de las Salinas","Cerrada De las Salinas"]},"col":"","ref":{"pob":531,"viv":162,"vivh":132,"hog":132,"sin":143,"imss":143,"issste":11,"issemym":8,"bien":226,"otra":0,"p0a2":28,"p60":36,"disc":26,"mef":171,"piso":9,"nodren":5,"aguafv":6},"fam":43,"filas":187,"s":[[2,"escuela","JARDIN DE NIÑOS ROSARIO CASTELLANOS","Preescolar (público)","0 a 5 personas",392.5,425.9],[3,"industria","TALLER DE CERAMICA HERMANOS CROROY","Fabricación de artículos de alfarería, porcelana y loza","6 a 10 personas",122.4,147.1],[0,"industria","TALLER DE CERAMICA DON PEPE","Fabricación de artículos de alfarería, porcelana y loza","0 a 5 personas",116.0,153.7],[0,"comercio","TIENDA LA NUEVA","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",395.8,42.2]],"refloc":""}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('datos').textContent);
+var ICON=D.iconos,CAT=D.categorias;
+function e(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function v(x){return x==null?'—':x.toLocaleString('es-MX');}
+function svgMz(m){
+  var W=m.w,H=m.h,L=Math.max(W,H,10),pad=L*0.22,fs=L*0.045;
+  var vb=[-pad,-pad,W+2*pad,H+2*pad].map(function(n){return n.toFixed(1);}).join(' ');
+  var s='<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">';
+  s+='<path class="mzp" d="'+m.d+'"/>';
+  var c=m.calles||{};
+  if(c.norte)s+='<text class="calle" x="'+(W/2)+'" y="'+(-pad*0.45)+'" font-size="'+fs+'">'+e(c.norte.join(' / '))+'</text>';
+  if(c.sur)s+='<text class="calle" x="'+(W/2)+'" y="'+(H+pad*0.45)+'" font-size="'+fs+'">'+e(c.sur.join(' / '))+'</text>';
+  if(c.poniente)s+='<text class="calle" transform="translate('+(-pad*0.45)+' '+(H/2)+') rotate(-90)" font-size="'+fs+'">'+e(c.poniente.join(' / '))+'</text>';
+  if(c.oriente)s+='<text class="calle" transform="translate('+(W+pad*0.45)+' '+(H/2)+') rotate(90)" font-size="'+fs+'">'+e(c.oriente.join(' / '))+'</text>';
+  var px=m.p[0],py=m.p[1],r=L*0.022;
+  s+='<circle class="part" cx="'+px+'" cy="'+py+'" r="'+r+'"/><text class="part-t" x="'+(px+r*1.6)+'" y="'+(py-r*1.6)+'" font-size="'+(fs*0.85)+'">Punto de partida ↻</text>';
+  var muchos=m.s.length>40;
+  m.s.forEach(function(x,i){
+    if(muchos&&x[1]==='comercio'){s+='<circle class="c-comercio" cx="'+x[5]+'" cy="'+x[6]+'" r="'+(fs*0.18)+'"/>';return;}
+    s+='<text class="st c-'+x[1]+'" x="'+x[5]+'" y="'+x[6]+'" font-size="'+(fs*(x[1]==='comercio'?0.8:1.05))+'">'+ICON[x[1]]+(i+1)+'</text>';
+  });
+  return s+'</svg>';
+}
+function frontal(m){
+  var r=m.ref||{},h='<section class="hoja frente" id="'+e(m.id)+'" data-id="'+e(m.id)+'" data-u="'+m.u+'" data-c="'+m.cuad+'">';
+  h+='<div class="cab"><div><h1>Croquis manzanero · Manzana '+e(m.etq)+'</h1><div class="lugar">'+e(D.municipio)+' · '+e(D.localidad)+(m.col?' · '+e(m.col):'')+'</div></div>';
+  h+='<div class="clave">Clave del AGEB: <b>'+e(D.clave)+'</b><br>No. de manzana: <b>'+e(m.id)+'</b><br>No. de viviendas: <span class="linea">&nbsp;</span> <small>('+(m.refloc?'localidad: ':'Censo 2020: ')+v(r.viv)+')</small></div></div>';
+  h+='<div class="datos"><div>Cuadrante: <b>'+m.cuad+'</b></div><div>Universo sugerido: <b>U'+m.u+'</b></div><div>Unidad: '+e(D.unidad)+'</div><div>TAPS / CS:</div>'
+    +'<div>Fecha de levantamiento:</div><div>Casas habitadas:</div><div>Casas deshabitadas:</div><div>Familias:</div></div>';
+  h+='<div class="dibujo"><div class="norte"><b>▲</b>N</div>'+svgMz(m)+'</div>';
+  h+='<div class="ley"><span><i style="background:#c0392b"></i>vivienda sin seguridad social (rojo)</span><span><i style="background:#5a9e2f"></i>vivienda con seguridad social (verde)</span>'
+    +'<span>Numera las casas desde el punto de partida en el sentido de las manecillas del reloj ↻</span></div>';
+  h+='<h2>'+(m.refloc?'Censo 2020 de la localidad '+e(m.refloc)+' (ITER, INEGI: toda la localidad, no solo esta manzana)':'Censo 2020 en esta manzana (referencia, INEGI)')+'</h2><table class="ref"><tr><th>Habitantes</th><th>Viviendas</th><th>Hogares</th><th>Sin derecho&shy;habiencia</th><th>IMSS</th><th>ISSSTE</th><th>ISSEMYM</th><th>IMSS-Bienestar / S.P.</th><th>Menores de 3</th><th>60 y más</th><th>Con discapacidad</th><th>Mujeres 15-49</th></tr>'
+    +'<tr><td>'+[r.pob,r.viv,r.hog,r.sin,r.imss,r.issste,r.issemym,r.bien,r.p0a2,r.p60,r.disc,r.mef].map(v).join('</td><td>')+'</td></tr></table>';
+  if(m.s.length){
+    h+='<h2>Lo que INEGI ya registra en esta manzana: verifícalo y dibújalo ('+m.s.length+')</h2><table><tr><th>#</th><th>Sitio</th><th>Tipo</th><th>Dato del manual</th><th>En croquis general</th><th class="chk">¿Sigue? ✓ / ✗</th></tr>';
+    m.s.forEach(function(x,i){
+      var dato=x[1]==='escuela'?'Alumnos: ______'+(x[4]?' · personal '+x[4]:''):x[1]==='industria'?'Trabajadores: '+(x[4]||'______'):x[1]==='mercado'?(x[4]||''):(x[4]?'Personal: '+x[4]:'');
+      h+='<tr><td class="c-'+x[1]+'">'+ICON[x[1]]+(i+1)+'</td><td>'+e(x[2])+'</td><td>'+e(x[3])+'</td><td>'+e(dato)+'</td><td>'+(x[0]?ICON[x[1]]+x[0]:'')+'</td><td></td></tr>';
+    });
+    h+='</table>';
+  } else h+='<div class="fuente">INEGI no tiene establecimientos registrados en esta manzana: anota los que encuentres.</div>';
+  h+='<div class="fuente">Fuentes: INEGI, Marco Geoestadístico 2025 (manzana y calles), DENUE 2025 y Censo de Población y Vivienda 2020. Los datos del censo son de toda la manzana, no de cada casa. '
+    +'Familias de población abierta estimadas: '+v(m.fam)+'.</div></section>';
+  return h;
+}
+function posterior(m){
+  var h='',n=m.filas,pag=Math.ceil(n/D.filas);
+  for(var p=0;p<pag;p++){
+    h+='<section class="hoja reverso" data-id="'+e(m.id)+'" data-u="'+m.u+'" data-c="'+m.cuad+'"><div class="cab"><div><h1>Censo poblacional · Manzana '+e(m.etq)+'</h1><div class="lugar">Cara posterior'+(pag>1?' · hoja '+(p+1)+' de '+pag:'')+'</div></div>'
+      +'<div class="clave">Clave del AGEB: <b>'+e(D.clave)+'</b><br>No. de manzana: <b>'+e(m.id)+'</b><br>No. de viviendas: <span class="linea">&nbsp;</span></div></div>';
+    h+='<table class="censo"><tr><th>N.º casa</th><th style="width:34%">Nombre del responsable</th><th>Integrantes</th><th>Sin seg.</th><th>IMSS</th><th>ISSSTE</th><th>ISSEMYM</th><th>IMSS-Bienestar (S.P.)</th><th>Otra</th><th style="width:20%">Riesgos / observaciones</th></tr>';
+    for(var i=p*D.filas+1;i<=Math.min(n,(p+1)*D.filas);i++)h+='<tr><td class="n">'+i+'</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+    h+='</table><div class="fuente">Marca con ✗ la derechohabiencia de cada casa. La casa sin seguridad social va en rojo en el croquis y la que tiene seguridad social en verde. Estos datos son nominales: la hoja llena se resguarda en la unidad.</div></section>';
+  }
+  return h;
+}
+var cont=document.getElementById('hojas');
+cont.innerHTML=D.manzanas.map(function(m){return frontal(m)+posterior(m);}).join('');
+var selU=document.getElementById('fU'),selC=document.getElementById('fC'),inp=document.getElementById('fM'),rev=document.getElementById('fR'),cnt=document.getElementById('cnt');
+function rango(t){
+  t=(t||'').trim();if(!t)return null;var ok={};
+  t.split(/[ ,;]+/).forEach(function(p){
+    var m=p.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(m){for(var i=+m[1];i<=+m[2];i++)ok[i]=1;}else if(/^\d+$/.test(p))ok[+p]=1;else ok[p.toLowerCase()]=1;
+  });return ok;
+}
+function filtrar(){
+  var u=selU.value,c=selC.value,r=rango(inp.value),n=0;
+  document.querySelectorAll('.hoja').forEach(function(s){
+    var id=s.dataset.id,num=parseInt(id.split('-').pop(),10);
+    var ok=(!u||s.dataset.u===u)&&(!c||s.dataset.c===c)&&(!r||r[num]||r[id.toLowerCase()]);
+    if(s.classList.contains('reverso')&&!rev.checked)ok=false;
+    s.classList.toggle('oculta',!ok);if(ok&&s.classList.contains('frente'))n++;
+  });
+  cnt.textContent=n;
+}
+[selU,selC,rev].forEach(function(x){x.addEventListener('change',filtrar);});inp.addEventListener('input',filtrar);
+filtrar();
+if(location.hash){var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)setTimeout(function(){t.scrollIntoView();},50);}
+})();
+</script>
+</body></html>

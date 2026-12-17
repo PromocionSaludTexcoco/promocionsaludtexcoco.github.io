@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AGEB 121-A · Texcoco</title><style>
+@page{size:letter portrait;margin:12mm}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#1b1b1b;margin:0;background:#f3efe8}
+.barra{position:sticky;top:0;z-index:20;background:#6E1727;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.barra a,.barra button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 11px;font:600 13px inherit;cursor:pointer;text-decoration:none}
+.barra button.pri,.barra a.pri{background:#B78D55;border-color:#B78D55;color:#1b1b1b;font-weight:700}
+.barra input{border:none;border-radius:8px;padding:7px 10px;font:600 13px inherit;width:130px;color:#1b1b1b}
+.ficha{max-width:216mm;margin:8px auto 0;background:#fff;border:2px solid #8A1E32;border-radius:10px;padding:10px 14px;display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ficha.on{display:flex}
+.ficha b{color:#8A1E32;font-size:15px}
+.ficha button{background:#8A1E32;color:#fff;border:none;border-radius:8px;padding:7px 12px;font:700 13px inherit;cursor:pointer}
+.ficha button.sec{background:#f0ece7;color:#2d2926}
+.visor{overflow:auto;border:1pt solid #ccc;border-radius:4pt;background:#fff}
+.visor svg{width:100%;height:auto;max-height:172mm;display:block;border:none;transition:transform .12s;transform-origin:top left}
+.hoja{background:#fff;width:min(216mm,100%);min-height:279mm;margin:10px auto;padding:12mm;box-shadow:0 2px 10px #0002;page-break-after:always}
+@media screen and (max-width:720px){table{display:block;overflow-x:auto;max-width:100%}}
+@media (max-width:720px){.hoja{padding:12px;min-height:auto;margin:6px auto}.campos{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}.hoja{margin:0;box-shadow:none;width:auto;min-height:auto;padding:0}.no-print{display:none!important}.visor{overflow:visible;border:1pt solid #ccc}.visor svg{transform:none!important;width:100%!important}}
+h1{font-size:20pt;margin:0;color:#8A1E32}
+h1 small{font-size:11pt;color:#555;font-weight:600;margin-left:6pt}
+h2{font-size:11.5pt;color:#8A1E32;margin:9pt 0 3pt}
+.sub{font-size:9pt;color:#555;margin:3pt 0 6pt}
+.clave{display:inline-block;background:#FFF6B3;border:1.2pt solid #9a8a2a;padding:3pt 8pt;font-size:9.5pt;margin:3pt 0 5pt}
+.kpi{display:flex;gap:5pt;margin-bottom:6pt;flex-wrap:wrap}
+.kpi div{flex:1 1 90px;border:1.5pt solid #B78D55;border-radius:6pt;padding:3pt 7pt}
+.kpi b{display:block;font-size:14pt}
+.kpi span{font-size:8pt;color:#555}
+.ag{fill:none;stroke:#8A1E32;stroke-width:3;vector-effect:non-scaling-stroke}
+.mz{fill:#efe6d6;stroke:#555;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer}
+.mz:hover{fill:#e4cfa8}
+.mz.vacia{fill:#fff;stroke-dasharray:3 2}
+.mz.sel{fill:#FDE68A;stroke:#8A1E32;stroke-width:2.2}
+.mz.rec{fill:#BBF7D0;stroke:#166534;stroke-width:1.2}
+.ver-univ .mz.u1{fill:#fde68a}.ver-univ .mz.u2{fill:#bfdbfe}.ver-univ .mz.u3{fill:#bbf7d0}.ver-univ .mz.u4{fill:#fecaca}.ver-univ .mz.u5{fill:#ddd6fe}.ver-univ .mz.u6{fill:#fed7aa}.ver-univ .mz.u7{fill:#a5f3fc}.ver-univ .mz.u8{fill:#f5d0fe}
+.vias .via{fill:none;stroke:#64748b;stroke-width:.9;stroke-opacity:.55;vector-effect:non-scaling-stroke;pointer-events:none}
+.cols .col{fill:none;stroke:#7c3aed;stroke-width:1.4;stroke-dasharray:5 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.barr{fill:none;vector-effect:non-scaling-stroke}
+.barr.rio{stroke:#2563eb;stroke-width:2.2;stroke-dasharray:7 3}
+.barr.canal{stroke:#0284c7;stroke-width:1.8}
+.barr.tren{stroke:#111;stroke-width:2.4;stroke-dasharray:2 4}
+.barr.carr{stroke:#9ca3af;stroke-width:3.2;stroke-opacity:.8}
+.barr.agua{fill:#bfdbfe;stroke:#2563eb;stroke-width:1}
+.cuad{fill:none;stroke:#8A1E32;stroke-width:1.3;stroke-dasharray:9 5;vector-effect:non-scaling-stroke;pointer-events:none}
+.refp{fill:#fff;stroke:#8A1E32;stroke-width:2;vector-effect:non-scaling-stroke}
+.qn circle{fill:#fff;stroke:#8A1E32;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.qn text,.sol text{text-anchor:middle;dominant-baseline:central;font-weight:800;fill:#8A1E32}
+.sol text{fill:#b45309}
+.lpr circle{fill:#111}.lpr text{dominant-baseline:central;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:.3em}
+.rot-vias text{text-anchor:middle;dominant-baseline:central;fill:#334155;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:.28em;pointer-events:none}
+.rot-cols text{text-anchor:middle;dominant-baseline:central;fill:#5b21b6;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:.3em;pointer-events:none}
+.et text{text-anchor:middle;dominant-baseline:central;font-weight:700;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:.25em;pointer-events:none}
+.sits text{text-anchor:middle;dominant-baseline:central;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:.3em}
+.sin-vias .vias,.sin-vias .rot-vias{display:none}
+.sin-sitios .sits{display:none}
+.esc rect,.norte path{fill:#111}
+.esc text,.norte text{text-anchor:middle;font-weight:700}
+.ley{font-size:8pt;color:#444;margin-top:4pt;display:flex;gap:4pt 11pt;flex-wrap:wrap}
+.ley i{display:inline-block;width:12pt;height:9pt;border:1pt solid #555;vertical-align:middle;margin-right:3pt}
+.ley b{font-weight:800}
+.campos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3pt 14pt;font-size:8.5pt;margin-top:6pt}
+.campos div{border-bottom:1pt solid #999;padding:7pt 0 2pt}
+table{width:100%;border-collapse:collapse;font-size:8.5pt;margin-top:4pt}
+th{background:#8A1E32;color:#fff;font-size:7.5pt;padding:3pt;border:1pt solid #8A1E32}
+td{border:1pt solid #bbb;padding:0 4pt;height:18pt}
+td.n{text-align:center;font-weight:700}
+td.v{text-align:right}
+tr.vacia td{color:#999}
+tr.grupo td{background:#f3ece1;font-weight:700;color:#8A1E32;height:auto;padding:3pt 4pt}
+.sit td{height:auto;padding:2pt 4pt;vertical-align:top}
+tr.sel-fila td{background:#FEF3C7}
+tr.rec-fila td{background:#DCFCE7}
+.fuente{font-size:7.5pt;color:#666;margin-top:5pt}
+.c-salud{fill:#b91c1c;color:#b91c1c}.c-farmacia{fill:#db2777;color:#db2777}.c-escuela{fill:#1d4ed8;color:#1d4ed8}
+.c-industria{fill:#4b5563;color:#4b5563}.c-mercado{fill:#c2410c;color:#c2410c}.c-veterinario{fill:#15803d;color:#15803d}
+.c-iglesia{fill:#6d28d9;color:#6d28d9}.c-gobierno{fill:#0e7490;color:#0e7490}.c-referencia{fill:#57534e;color:#57534e}
+.c-comercio{fill:#a16207;color:#a16207}
+</style></head><body data-ageb="099-121-A"><div class="barra no-print"><a href="../territorio.html">← Territorio AGEB</a><input id="inpBuscar" type="search" placeholder="Manzana (ej. 12)" aria-label="Buscar manzana"><button type="button" id="zMas">Zoom +</button><button type="button" id="zMenos">Zoom −</button><button type="button" id="zReset">Ajustar</button><button type="button" id="btnVias">Ocultar calles</button><button type="button" id="btnUniv">Ver universos</button><a class="pri" href="099-121-A-manzanero.html">Croquis manzanero →</a><button type="button" class="pri" onclick="window.print()">Imprimir / PDF</button></div><div id="fichaMza" class="ficha no-print"><span id="fichaTxt"></span><div><button type="button" id="btnRec">Marcar recorrida</button> <a id="lnkMz" data-base="099-121-A-manzanero.html" href="099-121-A-manzanero.html" class="sec" style="padding:7px 10px">Hoja manzanera</a> <button type="button" id="btnCerrarF" class="sec">Cerrar</button></div></div><section class="hoja"><h1>AGEB 121-A <small>Croquis general · Texcoco · Santa Catarina del Monte</small></h1><div class="clave">Clave del AGEB: <b>150990035-121-A</b> · Número de manzanas: <b>3</b> · Punto de referencia: <b>centro de la AGEB</b></div><div class="sub">Manzanas identificadas, vialidades, cuadrantes y sitios de interés (INEGI) · Unidad: CENTRO DE SALUD SANTA CATARINA DEL MONTE. Toca una manzana en pantalla para consultarla o abrir su hoja manzanera; imprime en carta para campo.</div><div class="kpi"><div><b>3</b><span>manzanas (INEGI 2025)</span></div><div><b>77</b><span>viviendas habitadas (2020)</span></div><div><b>285</b><span>habitantes (2020)</span></div><div><b>27</b><span>familias de población abierta (est.)</span></div><div><b>1</b><span>universo de ~500 familias</span></div><div><b>0</b><span>sitios del manual</span></div><div class="no-print"><b id="cntRec">0</b><span>recorridas (en este equipo)</span></div></div><div class="visor"><svg id="croquisSvg" viewBox="0 0 1002 752" xmlns="http://www.w3.org/2000/svg"><path class="ag" d="M351.7 166.4L369.5 182.2L381.7 188.8L394.7 193.8L408.8 195.1L419.3 193.2L450.6 170.0L485.2 168.5L505.7 164.0L524.5 149.0L536.0 128.1L542.5 128.0L553.9 136.8L565.6 157.2L571.6 174.2L578.3 183.4L585.9 191.9L594.4 198.2L599.1 205.4L604.5 210.2L612.8 214.1L624.6 215.1L636.4 208.7L655.1 207.1L695.1 225.6L707.6 227.6L728.4 219.1L734.3 223.3L740.1 239.6L748.3 244.6L763.8 246.0L786.7 229.9L796.5 229.7L800.9 231.7L817.6 254.3L844.5 253.1L872.8 249.4L879.4 253.6L884.0 270.9L899.7 283.7L916.6 325.0L914.5 338.4L885.5 351.8L881.2 361.6L873.9 391.1L875.2 403.9L880.6 412.4L884.8 415.3L885.6 423.3L855.7 461.7L813.9 523.1L708.9 666.0L635.5 614.6L599.7 585.9L459.1 472.6L425.2 433.3L323.2 357.6L304.2 413.5L300.1 449.7L360.7 489.5L486.9 596.9L506.3 611.0L499.3 613.4L482.6 615.2L451.2 625.4L338.7 662.6L319.5 672.6L297.4 651.0L285.5 628.0L285.2 611.8L289.9 601.9L297.7 573.8L296.4 566.9L292.8 565.0L286.7 565.1L280.8 564.0L265.0 551.0L262.4 544.2L262.3 538.4L256.0 528.2L250.1 524.2L245.2 524.6L226.9 531.0L209.5 530.6L199.2 526.6L193.3 522.1L160.6 477.7L157.5 470.6L157.4 466.0L158.0 459.1L164.2 442.2L168.3 416.0L170.0 378.3L168.3 370.9L162.2 362.3L130.3 342.0L109.5 315.0L102.4 309.0L99.1 297.0L99.3 287.5L90.4 267.6L90.6 263.4L93.3 258.6L86.7 240.2L83.0 233.3L67.9 225.6L67.7 218.2L65.6 212.7L58.2 198.0L44.4 184.5L39.9 177.1L35.8 166.9L35.3 161.2L39.3 147.8L63.4 165.1L86.0 179.0L123.4 167.8L129.0 168.0L165.7 181.6L188.0 180.2L208.4 172.6L233.6 144.1L255.2 124.7L267.1 110.0L276.6 104.8L289.7 104.5L297.2 105.6L312.3 114.9L321.4 124.8L351.7 166.4Z"/><path class="mz u1" data-mza="001" data-etq="1" data-viv="42" data-pob="146" data-u="1" data-c="1" d="M717.4 465.7L713.7 467.1L738.1 532.8L777.9 564.6L709.3 660.5L687.3 647.9L509.0 507.9L457.0 465.0L430.1 435.0L512.8 376.0L539.2 301.3L598.3 263.4L596.2 260.1L535.9 298.7L509.4 373.5L426.9 432.4L322.0 349.5L289.4 319.3L236.4 277.2L137.2 206.4L95.4 179.3L125.0 171.2L166.8 188.4L208.5 183.2L222.5 160.7L257.1 128.8L270.5 112.1L292.3 110.2L306.9 122.1L330.7 150.1L350.1 176.9L387.0 200.2L421.4 202.2L447.4 181.2L464.4 174.5L484.8 176.2L502.4 169.9L526.8 152.8L538.1 131.7L541.9 131.1L549.2 136.9L553.8 143.5L561.6 165.0L576.8 191.9L588.4 201.6L589.4 215.4L602.3 226.3L630.8 223.4L651.2 217.5L708.7 235.7L718.8 227.9L730.3 227.3L739.8 250.3L762.2 252.4L788.6 233.4L798.8 238.1L808.3 258.5L865.2 257.1L874.7 264.6L891.7 290.3L908.6 323.5L903.2 336.4L887.5 344.2L874.0 363.1L869.7 397.0L877.2 415.8L881.5 422.3L872.9 429.9L780.2 561.4L741.4 530.3L717.4 465.7Z"><title>Manzana 001: 42 viviendas, 146 hab. · cuadrante 1 · universo U1</title></path><path class="mz u1" data-mza="002" data-etq="2" data-viv="8" data-pob="33" data-u="1" data-c="4" d="M301.2 408.5L297.8 447.2L245.5 414.8L218.3 382.4L186.9 371.4L169.1 361.0L125.1 329.1L106.3 300.5L86.9 228.9L77.3 223.8L68.2 204.8L48.3 182.1L43.4 156.8L159.3 232.9L221.5 277.4L240.5 293.3L210.0 353.9L216.4 356.2L244.6 297.0L281.3 325.8L318.6 359.3L301.2 408.5Z"><title>Manzana 002: 8 viviendas, 33 hab. · cuadrante 4 · universo U1</title></path><path class="mz u1" data-mza="003" data-etq="3" data-viv="13" data-pob="58" data-u="1" data-c="3" d="M333.5 476.9L359.9 494.0L423.1 548.9L472.7 587.8L491.4 604.9L498.8 608.6L471.8 615.3L368.5 647.6L348.0 627.7L343.0 630.6L361.9 649.9L337.6 659.5L317.2 665.0L304.6 652.3L298.0 640.1L290.0 611.6L298.1 598.8L303.9 583.3L301.5 564.7L282.1 556.1L252.3 519.5L209.9 523.9L162.7 475.2L177.9 376.7L213.5 389.8L238.4 418.5L333.5 476.9Z"><title>Manzana 003: 13 viviendas, 58 hab. · cuadrante 3 · universo U1</title></path><g class="esc"><rect x="401" y="710" width="200" height="6.3"/><text x="501" y="707" font-size="16.4">200 m</text></g><g class="norte"><path d="M35 73L48 35L60 73L48 63Z"/><text x="48" y="93" font-size="17.6">N</text></g><g id="capaVias" class="vias"><path class="via" d="M39.3 147.8L50.9 155.7L63.4 165.1L86.0 179.0"><title>Avenida Silverio Pérez</title></path><path class="via" d="M891.2 790.9L906.9 759.5L921.0 745.3L937.1 735.3L959.3 718.0"><title>Calle Ocomozotitla</title></path><path class="via" d="M677.8 692.7L700.9 660.6"></path><path class="via" d="M426.7 435.0L459.1 472.6L599.7 585.9L635.5 614.6L700.9 660.6"><title>Avenida Silverio Pérez</title></path><path class="via" d="M708.9 666.0L733.3 685.0L760.8 704.2L785.8 723.0L805.1 737.2"><title>Avenida Silverio Pérez</title></path><path class="via" d="M917.9 433.9L943.5 453.9L1048.5 512.3L1076.8 525.0L1093.2 542.4"></path><path class="via" d="M319.5 672.6L324.3 670.5L338.7 662.6L369.0 652.9"><title>Calle Huexclahuatl</title></path><path class="via" d="M300.1 449.7L304.2 413.5L315.0 383.5L323.2 357.6"><title>Calle Xacaxochita</title></path><path class="via" d="M959.3 718.0L850.3 614.2L893.6 527.3"><title>Privada Tlanocototon</title></path><path class="via" d="M245.3 289.9L213.2 355.0"></path><path class="via" d="M323.2 357.6L425.2 433.3L426.7 435.0"><title>Avenida Silverio Pérez</title></path><path class="via" d="M805.1 737.2L848.3 763.7L874.4 778.7L891.2 790.9"><title>Avenida Silverio Pérez</title></path><path class="via" d="M426.7 435.0L511.1 374.8L537.5 300.0L597.2 261.8"><title>Cerrada Coxtitlán</title></path><path class="via" d="M708.9 666.0L757.2 601.1L782.7 565.9"><title>Calle Zoguiapan</title></path><path class="via" d="M677.8 692.7L725.8 717.2L789.7 745.3L803.8 744.2"><title>Calle Calatelly</title></path><path class="via" d="M369.0 652.9L482.6 615.2L499.3 613.4L506.3 611.0"><title>Calle Huexclahuatl</title></path><path class="via" d="M369.0 652.9L345.6 629.1"></path><path class="via" d="M319.5 672.6L369.5 715.8L384.2 730.1L391.8 740.1L403.6 746.8L408.3 751.9L419.9 762.5L435.1 785.4L436.3 802.2L442.2 802.4L448.8 798.6"></path><path class="via" d="M985.0 318.1L1006.9 297.6L1015.5 294.8L1030.8 296.7L1049.3 295.6L1076.0 285.2L1089.4 283.9L1105.0 300.6L1112.7 302.9L1138.8 303.5L1145.4 305.1L1152.4 310.8L1156.3 324.1L1161.8 327.6L1168.8 330.4L1181.0 326.1L1186.8 326.7L1191.3 331.0L1193.3 352.5L1196.3 356.4L1211.4 367.7L1218.8 375.9L1268.4 379.1L1273.7 384.7L1285.0 405.1L1294.0 417.3L1324.0 434.8L1336.4 445.7L1349.8 453.5L1353.5 457.5L1356.0 461.6L1356.8 469.9L1354.8 486.7L1361.2 494.9L1366.1 489.8L1371.0 488.9L1384.9 505.3L1397.6 512.9L1407.3 513.3L1409.1 519.5L1404.6 537.4L1405.1 560.6L1411.2 570.8"></path><path class="via" d="M782.7 565.9L855.7 461.7L885.6 423.3L884.8 415.3"><title>Calle Zoguiapan</title></path><path class="via" d="M805.1 737.2L803.8 744.2"><title>Calle Tlaxcantitla</title></path><path class="via" d="M700.9 660.6L708.9 666.0"><title>Avenida Silverio Pérez</title></path><path class="via" d="M245.3 289.9L287.9 324.5L323.2 357.6"><title>Avenida Silverio Pérez</title></path><path class="via" d="M782.7 565.9L739.8 531.6L715.5 466.4"></path><path class="via" d="M985.0 318.1L999.5 332.6L1002.2 338.9L1003.7 349.4"></path><path class="via" d="M803.8 744.2L813.6 763.4"><title>Calle Tlaxcantitla</title></path><path class="via" d="M168.3 370.9L170.0 378.3L168.3 416.0L164.2 442.2L158.0 459.1L157.5 470.6L160.6 477.7L193.3 522.1L199.2 526.6L209.5 530.6L226.9 531.0L245.2 524.6L250.1 524.2L256.0 528.2L262.3 538.4L262.4 544.2L265.0 551.0L280.8 564.0L292.8 565.0L296.4 566.9L297.7 573.8L289.9 601.9L285.2 611.8L285.5 628.0L297.4 651.0L319.5 672.6"></path><path class="via" d="M506.3 611.0L527.9 616.0L576.1 639.1L677.8 692.7"><title>Calle Calatelly</title></path><path class="via" d="M168.3 370.9L217.3 386.2L243.2 417.1L288.2 444.4L300.1 449.7"><title>Calle Calatelly</title></path><path class="via" d="M884.8 415.3L894.1 418.9L904.9 423.6L909.4 427.1L917.9 433.9"></path><path class="via" d="M959.3 718.0L1041.5 658.0L1084.5 626.3L1098.2 613.4"><title>Calle Ocomozotitla</title></path><path class="via" d="M86.0 179.0L123.4 167.8L129.0 168.0L165.7 181.6L188.0 180.2L196.2 178.1L208.4 172.6L233.6 144.1L255.2 124.7L267.1 110.0L276.6 104.8L297.2 105.6L312.3 114.9L321.4 124.8L351.7 166.4L369.5 182.2L394.7 193.8L408.8 195.1L419.3 193.2L450.6 170.0L485.2 168.5L505.7 164.0L524.5 149.0L536.0 128.1L542.5 128.0L553.9 136.8L562.3 151.8L565.6 157.2L571.6 174.2L578.3 183.4L585.9 191.9L594.4 198.2L599.1 205.4L604.5 210.2L612.8 214.1L624.6 215.1L636.4 208.7L655.1 207.1L695.1 225.6L707.6 227.6L728.4 219.1L734.3 223.3L740.1 239.6L748.3 244.6L763.8 246.0L786.7 229.9L796.5 229.7L800.9 231.7L817.6 254.3L844.5 253.1L872.8 249.4L879.4 253.6L884.0 270.9L899.7 283.7L916.6 325.0L914.5 338.4L885.5 351.8L881.2 361.6L873.9 391.1L875.2 403.9L880.6 412.4L884.8 415.3"></path><path class="via" d="M39.3 147.8L35.3 161.2L35.8 166.9L39.9 177.1L44.4 184.5L58.2 198.0L67.7 218.2L67.9 225.6L83.0 233.3L93.3 258.6L90.6 263.4L91.7 271.8L96.4 278.9L99.3 287.5L99.1 297.0L102.4 309.0L109.5 315.0L130.3 342.0L162.2 362.3L168.3 370.9"></path><path class="via" d="M917.9 433.9L972.8 379.7L1000.6 354.3L1003.7 349.4"></path><path class="via" d="M86.0 179.0L140.2 214.2L205.8 261.2L245.3 289.9"><title>Avenida Silverio Pérez</title></path><path class="via" d="M300.1 449.7L360.7 489.5L439.5 555.5L486.9 596.9L506.3 611.0"><title>Calle Calatelly</title></path></g><g class="cuads"><path class="cuad" d="M491 0V752M0 374H1002"/><circle class="refp" cx="491" cy="374" r="11.3"><title>Punto de referencia: centro de la AGEB</title></circle><g class="qn"><circle cx="948" cy="54" r="18.9"/><text x="948" y="54" font-size="22.7">1</text></g><g class="qn"><circle cx="948" cy="698" r="18.9"/><text x="948" y="698" font-size="22.7">2</text></g><g class="qn"><circle cx="54" cy="698" r="18.9"/><text x="54" y="698" font-size="22.7">3</text></g><g class="qn"><circle cx="117" cy="54" r="18.9"/><text x="117" y="54" font-size="22.7">4</text></g><g class="sol"><text x="975" y="359" font-size="30.2">☀</text><text x="975" y="390" font-size="12.0">Oriente</text></g></g><g id="capaRotVias" class="rot-vias"><text x="905" y="666" font-size="12.0">Privada Tlanocototon</text><text x="374" y="395" font-size="12.0">Avenida Silverio Pérez</text><text x="627" y="666" font-size="12.0">Calle Calatelly</text><text x="733" y="634" font-size="12.0">Calle Zoguiapan</text><text x="431" y="633" font-size="12.0">Calle Huexclahuatl</text><text x="975" y="707" font-size="12.0">Calle Ocomozotitla</text><text x="302" y="432" font-size="12.0">Calle Xacaxochita</text></g><g class="et"><text x="570" y="355" font-size="26.4">1</text><text x="191" y="312" font-size="26.4">2</text><text x="312" y="532" font-size="26.4">3</text></g></svg></div><div class="ley"><span><i style="background:#efe6d6"></i>manzana con viviendas (2020)</span><span><i style="background:#fff;border-style:dashed"></i>sin viviendas o sin dato</span><span><i style="border:2pt solid #8A1E32"></i>límite del AGEB</span><span><i style="border:none;border-top:2pt solid #64748b;height:0"></i>vialidades</span><span><i style="border:none;border-top:2pt dashed #8A1E32;height:0"></i>cuadrantes 1 a 4 desde el punto de referencia (sentido de las manecillas del reloj)</span></div><div class="campos"><div>Unidad de salud:</div><div>TAPS / Cuidadora(s):</div><div>Fecha de elaboración:</div><div>Viviendas encontradas:</div><div>Viviendas deshabitadas:</div><div>Familias en riesgo:</div></div><div class="fuente">Fuente: INEGI, Marco Geoestadístico 2025 (AGEB, manzanas, vialidades, servicios y barreras), DENUE 2025 y Censo de Población y Vivienda 2020. 0 manzanas sin dato censal. Generado el 16/12/2026 para la Coordinación de Promoción de la Salud, JS XIX Texcoco.</div></section><section class="hoja"><h1>AGEB 121-A <small>Sitios de interés · Texcoco</small></h1><table><tr><th>#</th><th style="width:34%">Sitio</th><th>Tipo</th><th>Manzana</th><th>Cuad.</th><th>Dato del manual</th><th>✓ / ✗</th></tr><tr class="grupo"><td colspan="7">Universos sugeridos de ~500 familias de población abierta (referencia para revisar con la coordinación; no mueve AGEB ni personal)</td></tr><tr class="sit"><td class="n">U1</td><td colspan="2">3 manzanas · 22 familias</td><td colspan="4">003, 002, 001</td></tr><tr class="grupo"><td colspan="7">Comercios, servicios, farmacias y talleres registrados en el DENUE (van con nombre en el croquis manzanero de cada manzana)</td></tr><tr class="sit"><td></td><td colspan="6">3 comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas · 1 comercio al por menor de aceites y grasas lubricantes, aditivos y similares para vehículos de motor</td></tr></table><div class="fuente">Escuelas, industrias, clínicas públicas y privadas, consultorios veterinarios, mercados y tianguis, iglesias y barreras naturales, como pide el manual. Fuentes: INEGI, DENUE 2025 y Marco Geoestadístico 2025; unidades del catálogo JST. Marca ✓ si el sitio sigue ahí o ✗ si ya no, y anota el número de alumnos o trabajadores que te informen.</div></section><section class="hoja"><h1>AGEB 121-A <small>Registro de manzanas · Texcoco</small></h1><table><tr><th>Manzana</th><th>Cuad.</th><th>Univ.</th><th>Viv. hab.<br>2020</th><th>Habitantes<br>2020</th><th>Familias<br>pobl. abierta</th><th>Sitios<br>INEGI</th><th>Viviendas<br>encontradas</th><th>Familias<br>registradas</th><th>1.ª visita</th><th>2.ª visita</th><th style="width:20%">Riesgos / observaciones</th></tr><tr data-mza="001"><td class="n">001</td><td class="n">1</td><td class="n">U1</td><td class="v">42</td><td class="v">146</td><td class="v">15</td><td class="v">3</td><td></td><td></td><td></td><td></td><td></td></tr><tr data-mza="002"><td class="n">002</td><td class="n">4</td><td class="n">U1</td><td class="v">8</td><td class="v">33</td><td class="v">3</td><td class="v">1</td><td></td><td></td><td></td><td></td><td></td></tr><tr data-mza="003"><td class="n">003</td><td class="n">3</td><td class="n">U1</td><td class="v">13</td><td class="v">58</td><td class="v">5</td><td class="v"></td><td></td><td></td><td></td><td></td><td></td></tr></table><div class="fuente">Viviendas y habitantes: Censo de Población y Vivienda 2020 (INEGI); en blanco cuando INEGI no publica el dato. Familias de población abierta = viviendas habitadas × proporción sin derechohabiencia de la AGEB (estimación). Sitios INEGI: establecimientos del DENUE y de la cartografía en la manzana. Las demás columnas las llena el TAPS o la Cuidadora en campo.</div></section>
+<script>
+(function(){
+  var svg=document.getElementById('croquisSvg'),key='ageb_rec_'+document.body.dataset.ageb;
+  var rec={};try{rec=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+  var zoom=1,selMza='';
+  function guardar(){try{localStorage.setItem(key,JSON.stringify(rec));}catch(e){}}
+  function pintarRec(){
+    var n=0;
+    document.querySelectorAll('.mz').forEach(function(p){
+      var id=p.dataset.mza,on=!!rec[id];if(on)n++;
+      p.classList.toggle('rec',on);
+    });
+    document.querySelectorAll('tr[data-mza]').forEach(function(tr){tr.classList.toggle('rec-fila',!!rec[tr.dataset.mza]);});
+    var c=document.getElementById('cntRec');if(c)c.textContent=n;
+  }
+  function seleccionar(p){
+    if(!p)return;
+    document.querySelectorAll('.mz.sel').forEach(function(x){x.classList.remove('sel');});
+    document.querySelectorAll('tr.sel-fila').forEach(function(x){x.classList.remove('sel-fila');});
+    p.classList.add('sel');selMza=p.dataset.mza;
+    var tr=document.querySelector('tr[data-mza="'+selMza+'"]');if(tr)tr.classList.add('sel-fila');
+    var viv=p.dataset.viv===''?'sin dato':p.dataset.viv,pob=p.dataset.pob===''?'sin dato':p.dataset.pob;
+    document.getElementById('fichaTxt').innerHTML='<b>Manzana '+selMza+'</b> · '+viv+' viviendas habitadas · '+pob+' habitantes (Censo 2020)'
+      +(p.dataset.c?' · cuadrante '+p.dataset.c:'')+(p.dataset.u?' · universo U'+p.dataset.u:'');
+    var b=document.getElementById('btnRec');
+    b.textContent=rec[selMza]?'Quitar marca recorrida':'Marcar recorrida';
+    var h=document.getElementById('lnkMz');if(h)h.href=h.dataset.base+'#'+encodeURIComponent(selMza);
+    document.getElementById('fichaMza').classList.add('on');
+  }
+  document.querySelectorAll('.mz').forEach(function(p){p.addEventListener('click',function(){seleccionar(p);});});
+  document.getElementById('btnRec').addEventListener('click',function(){
+    if(!selMza)return;if(rec[selMza])delete rec[selMza];else rec[selMza]=1;
+    guardar();pintarRec();
+    this.textContent=rec[selMza]?'Quitar marca recorrida':'Marcar recorrida';
+  });
+  document.getElementById('btnCerrarF').addEventListener('click',function(){
+    document.getElementById('fichaMza').classList.remove('on');
+    document.querySelectorAll('.mz.sel').forEach(function(x){x.classList.remove('sel');});
+  });
+  document.getElementById('inpBuscar').addEventListener('input',function(){
+    var q=this.value.trim().replace(/^0+/,'');if(!q)return;
+    var p=Array.prototype.find.call(document.querySelectorAll('.mz'),function(x){
+      var m=x.dataset.mza.replace(/^0+/,''),e=x.dataset.etq.replace(/^0+/,'');
+      return m===q||e===q||x.dataset.mza.toLowerCase().indexOf(q.toLowerCase())!==-1;
+    });
+    if(p){seleccionar(p);p.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});}
+  });
+  function aplicarZoom(){svg.style.width=(zoom*100)+'%';svg.style.maxHeight=zoom>1?'none':'172mm';}
+  document.getElementById('zMas').addEventListener('click',function(){zoom=Math.min(3.5,+(zoom+0.5).toFixed(1));aplicarZoom();});
+  document.getElementById('zMenos').addEventListener('click',function(){zoom=Math.max(1,+(zoom-0.5).toFixed(1));aplicarZoom();});
+  document.getElementById('zReset').addEventListener('click',function(){zoom=1;aplicarZoom();});
+  document.getElementById('btnVias').addEventListener('click',function(){
+    var off=svg.classList.toggle('sin-vias');this.textContent=off?'Mostrar calles':'Ocultar calles';
+  });
+  var bs=document.getElementById('btnSit');if(bs)bs.addEventListener('click',function(){
+    var off=svg.classList.toggle('sin-sitios');this.textContent=off?'Mostrar sitios':'Ocultar sitios';
+  });
+  var bu=document.getElementById('btnUniv');if(bu)bu.addEventListener('click',function(){
+    var on=svg.classList.toggle('ver-univ');this.textContent=on?'Quitar universos':'Ver universos';
+  });
+  pintarRec();
+})();
+</script>
+</body></html>

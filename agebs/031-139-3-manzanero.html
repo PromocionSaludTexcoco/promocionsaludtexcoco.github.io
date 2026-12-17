@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Croquis manzanero · AGEB 139-3 · Chimalhuacán</title><style>
+@page{size:letter portrait;margin:10mm}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#1b1b1b;margin:0;background:#f3efe8}
+.barra{position:sticky;top:0;z-index:20;background:#6E1727;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.barra a,.barra button,.barra select{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 11px;font:600 13px inherit;cursor:pointer;text-decoration:none}
+.barra select option{color:#1b1b1b}
+.barra button.pri{background:#B78D55;border-color:#B78D55;color:#1b1b1b;font-weight:700}
+.barra input[type=search]{border:none;border-radius:8px;padding:7px 10px;font:600 13px inherit;width:150px;color:#1b1b1b}
+.barra label{font-size:13px;display:flex;align-items:center;gap:4px}
+.aviso{max-width:216mm;margin:8px auto;background:#fff;border-left:4px solid #B78D55;padding:8px 12px;font-size:13px}
+.hoja{scroll-margin-top:130px;background:#fff;width:min(216mm,100%);margin:10px auto;padding:9mm;box-shadow:0 2px 10px #0002;break-after:page;page-break-after:always}
+.oculta{display:none!important}
+.cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.cab h1{font-size:17pt;margin:0;color:#8A1E32}
+.cab .lugar{font-size:9pt;color:#444;margin-top:2pt}
+.clave{background:#FFF6B3;border:1.5pt solid #9a8a2a;padding:5pt 9pt;font-size:10pt;line-height:1.55;min-width:62mm}
+.clave b{font-size:11.5pt}
+.linea{display:inline-block;min-width:16mm;border-bottom:1pt solid #333;text-align:center}
+.datos{display:grid;grid-template-columns:repeat(4,1fr);gap:2pt 10pt;font-size:8.5pt;margin:6pt 0}
+.datos div{border-bottom:1pt solid #aaa;padding:5pt 0 1pt}
+.dibujo{border:1pt solid #999;border-radius:3pt;position:relative}
+.dibujo .norte{position:absolute;top:4pt;left:6pt;text-align:center;font:800 10pt inherit;line-height:1}
+.dibujo .norte b{display:block;font-size:16pt}
+.dibujo svg{width:100%;height:118mm;display:block}
+.mzp{fill:#fbf7ef;stroke:#222;stroke-width:2;vector-effect:non-scaling-stroke}
+.calle{font-weight:700;fill:#334155;text-anchor:middle;dominant-baseline:central}
+.part{fill:#8A1E32}
+.part-t{fill:#8A1E32;font-weight:700}
+.st{dominant-baseline:central;text-anchor:middle;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:.3em}
+.ley{font-size:8pt;color:#333;display:flex;flex-wrap:wrap;gap:4pt 12pt;margin:4pt 0}
+.ley i{display:inline-block;width:10pt;height:9pt;vertical-align:middle;margin-right:3pt;border:1pt solid #333}
+h2{font-size:10.5pt;margin:7pt 0 3pt;color:#8A1E32}
+table{width:100%;border-collapse:collapse;font-size:8pt}
+th{background:#8A1E32;color:#fff;padding:3pt;border:1pt solid #8A1E32;font-size:7.5pt}
+td{border:1pt solid #bbb;padding:1pt 3pt;vertical-align:top}
+.ref td{text-align:center}
+.censo td{height:17pt}
+.censo td.n{text-align:center;font-weight:700;width:9mm}
+.chk{width:13mm}
+.fuente{font-size:7pt;color:#666;margin-top:4pt}
+.c-salud{fill:#b91c1c;color:#b91c1c}.c-farmacia{fill:#db2777;color:#db2777}.c-escuela{fill:#1d4ed8;color:#1d4ed8}
+.c-industria{fill:#4b5563;color:#4b5563}.c-mercado{fill:#c2410c;color:#c2410c}.c-veterinario{fill:#15803d;color:#15803d}
+.c-iglesia{fill:#6d28d9;color:#6d28d9}.c-gobierno{fill:#0e7490;color:#0e7490}.c-referencia{fill:#57534e;color:#57534e}
+.c-comercio{fill:#a16207;color:#a16207}
+@media (max-width:720px){.hoja{padding:12px}.datos{grid-template-columns:1fr 1fr}.dibujo svg{height:auto;aspect-ratio:4/3}
+ table{display:block;overflow-x:auto;max-width:100%}}
+@media print{body{background:#fff}.hoja{margin:0;box-shadow:none;width:auto;padding:0}.no-print{display:none!important}}
+</style></head><body><div class="barra no-print"><a href="031-139-3.html">← Croquis general de la AGEB</a><select id="fU" aria-label="Universo"><option value="">Todos los universos</option><option value="1">Universo U1</option></select><select id="fC" aria-label="Cuadrante"><option value="">Todos los cuadrantes</option><option value="1">Cuadrante 1 (NE)</option><option value="2">Cuadrante 2 (SE)</option><option value="3">Cuadrante 3 (SO)</option><option value="4">Cuadrante 4 (NO)</option></select><input id="fM" type="search" placeholder="Manzanas: 1-10, 15" aria-label="Manzanas"><label><input type="checkbox" id="fR" checked> Cara posterior (censo)</label><span><b id="cnt">0</b> manzanas</span><button type="button" class="pri" onclick="window.print()">Imprimir / PDF</button></div><div class="aviso no-print"><b>Croquis manzanero · AGEB 139-3</b> · Chimalhuacán · 12 manzanas. Filtra por universo, cuadrante o número de manzana e imprime solo lo que vas a levantar. Cada manzana lleva su cara frontal (croquis) y su cara posterior (censo poblacional).</div><main id="hojas"></main><script type="application/json" id="datos">{"clave":"150310001-139-3","municipio":"Chimalhuacán","localidad":"Chimalhuacán","unidad":"SAN AGUSTÍN ATLAPULCO","filas":26,"iconos":{"salud":"✚","farmacia":"+","escuela":"▲","industria":"■","mercado":"◆","veterinario":"♣","iglesia":"✝","gobierno":"★","referencia":"●","comercio":"·"},"categorias":{"salud":"Clínicas y servicios de salud","farmacia":"Farmacias","escuela":"Escuelas y guarderías","industria":"Industrias","mercado":"Mercados y tianguis","veterinario":"Consultorios veterinarios","iglesia":"Iglesias y templos","gobierno":"Oficinas públicas","referencia":"Otros puntos de referencia","comercio":"Comercios y servicios"},"manzanas":[{"id":"001","etq":"1","loc":"0001","cuad":3,"u":1,"w":113.4,"h":113.7,"d":"M12.6 0.0L40.9 4.2L29.8 71.6L36.6 72.0L47.1 6.1L78.0 10.4L67.9 78.1L73.7 80.1L84.7 12.5L113.4 15.9L95.8 113.7L0.0 64.5L12.6 0.0Z","p":[12.6,0.0],"calles":{"norte":["Calle Sauce"],"sur":["Calle Amapola"],"oriente":["Cerrada Dos Arbolitos","Calle 6 de Enero"],"poniente":["Cerrada Temistle","Calle Olivos"]},"col":"","ref":{"pob":157,"viv":41,"vivh":38,"hog":38,"sin":85,"imss":26,"issste":6,"issemym":0,"bien":40,"otra":0,"p0a2":9,"p60":6,"disc":10,"mef":51,"piso":0,"nodren":0,"aguafv":0},"fam":17,"filas":48,"s":[[0,"industria","RENTA Y BODEGA DE CIMBRA ARBOLITOS","Fabricación de productos de madera para la construcción","0 a 5 personas",75.3,28.5],[0,"comercio","ESTUDIO MAR","Salones y clínicas de belleza y peluquerías","0 a 5 personas",48.7,6.4],[0,"comercio","TORTILLERIA JAROCHITA","Panadería, tortillería o purificadora","0 a 5 personas",28.7,2.4]],"refloc":""},{"id":"002","etq":"2","loc":"0001","cuad":4,"u":1,"w":44.5,"h":76.7,"d":"M44.5 4.0L35.7 76.7L0.0 73.8L7.4 0.0L44.5 4.0Z","p":[7.4,0.0],"calles":{"norte":["Calle Fresia"],"sur":["Calle Sauce"],"oriente":["Calle Dos Arbolitos"],"poniente":["Calle Temistle"]},"col":"","ref":{"pob":73,"viv":23,"vivh":17,"hog":17,"sin":32,"imss":9,"issste":4,"issemym":0,"bien":28,"otra":0,"p0a2":8,"p60":null,"disc":3,"mef":17,"piso":0,"nodren":0,"aguafv":0},"fam":8,"filas":27,"s":[[3,"iglesia","IGLESIA ADVENTISTA DEL 7 DIA","Asociación religiosa","0 a 5 personas",39.6,44.4],[0,"farmacia","FARMACIA ESTRADA","Farmacia","0 a 5 personas",23.3,1.7],[0,"industria","HERRERIA Y ALUMINIO OSCAR","Fabricación de productos de herrería","0 a 5 personas",40.1,40.5],[0,"comercio","EXPENDIO DE PAN XALITZINTLA","Comercio al por menor de otros alimentos","0 a 5 personas",36.2,3.1],[0,"comercio","PELUQUERIA SIN NOMBRE","Salones y clínicas de belleza y peluquerías","0 a 5 personas",2.0,54.4],[0,"comercio","POLLERIA LORE","Comercio al por menor de carne de aves","0 a 5 personas",15.3,0.8],[0,"comercio","TIENDA LA CERRADA","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",5.3,21.4],[0,"comercio","VERDULERIA Y POLLERIA SIN NOMBRE","Comercio al por menor de frutas y verduras frescas","0 a 5 personas",28.2,2.2]],"refloc":""},{"id":"004","etq":"4","loc":"0001","cuad":3,"u":1,"w":136.6,"h":92.3,"d":"M32.3 5.2L112.2 40.8L136.6 53.5L132.7 66.1L122.3 92.3L95.8 77.0L0.0 30.0L10.0 0.0L32.3 5.2Z","p":[10.0,0.0],"calles":{"norte":["Calle Amapola"],"oriente":["Calle 6 de Enero"],"poniente":["Calle Cuarzo","Calle Las Águilas"]},"col":"","ref":{"pob":130,"viv":39,"vivh":36,"hog":36,"sin":25,"imss":35,"issste":0,"issemym":0,"bien":65,"otra":5,"p0a2":7,"p60":10,"disc":3,"mef":38,"piso":null,"nodren":0,"aguafv":0},"fam":16,"filas":45,"s":[[0,"comercio","ABARROTES KENYA","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",36.2,6.9],[0,"comercio","ABARROTES MAGALY","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",40.3,8.7]],"refloc":""},{"id":"005","etq":"5","loc":"0001","cuad":4,"u":1,"w":59.9,"h":76.1,"d":"M59.9 3.4L51.7 72.2L17.1 76.1L0.0 75.0L5.7 0.0L59.9 3.4Z","p":[5.7,0.0],"calles":{"norte":["Calle Fresia"],"sur":["Calle Sauce"],"oriente":["Calle Olivos"],"poniente":["Calle Gardenia"]},"col":"","ref":{"pob":34,"viv":11,"vivh":9,"hog":9,"sin":5,"imss":11,"issste":0,"issemym":0,"bien":18,"otra":0,"p0a2":null,"p60":0,"disc":0,"mef":10,"piso":0,"nodren":0,"aguafv":0},"fam":4,"filas":13,"s":[[2,"escuela","ESCUELA SECUNDARIA OFICIAL 0861 LIC BENITO JUAREZ GARCIA","Secundaria general (público)","11 a 30 personas",24.0,1.2]],"refloc":""},{"id":"006","etq":"6","loc":"0001","cuad":3,"u":1,"w":125.2,"h":84.2,"d":"M111.6 84.2L0.0 35.2L13.9 0.0L125.2 56.5L111.6 84.2Z","p":[13.9,0.0],"calles":{"oriente":["Calle Cuarzo","Calle Constitución 6 de Enero"],"poniente":["Calle Minas"]},"col":"","ref":{"pob":107,"viv":32,"vivh":25,"hog":25,"sin":42,"imss":21,"issste":null,"issemym":0,"bien":44,"otra":0,"p0a2":5,"p60":null,"disc":null,"mef":32,"piso":null,"nodren":null,"aguafv":0},"fam":11,"filas":37,"s":[[0,"comercio","MATERIAS PRIMAS SIN NOMBRE","Comercio al por menor de semillas y granos alimenticios, especias y chiles secos","0 a 5 personas",120.1,53.9],[0,"comercio","MISCELANEA SIN NOMBRE","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",15.1,41.8],[0,"comercio","TIENDA MARTINEZ","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",88.2,37.7]],"refloc":""},{"id":"007","etq":"7","loc":"0001","cuad":3,"u":1,"w":29.3,"h":43.3,"d":"M17.2 43.3L0.0 35.7L16.3 0.0L29.3 6.4L17.2 43.3Z","p":[16.3,0.0],"calles":{"norte":["Calle Las Águilas","Calle Cuarzo"],"sur":["Calle Minas"]},"col":"","ref":{"pob":0,"viv":0,"vivh":0,"hog":0,"sin":0,"imss":0,"issste":0,"issemym":0,"bien":0,"otra":0,"p0a2":0,"p60":0,"disc":0,"mef":0,"piso":0,"nodren":0,"aguafv":0},"fam":0,"filas":13,"s":[[1,"escuela","INEA","Educación combinada (público)","0 a 5 personas",10.6,12.4],[5,"gobierno","CENTRO DE DESARROLLO COMUNITARIO TEPENEPANTLA","Asistencia social (público)","6 a 10 personas",8.8,16.5],[0,"comercio","PANADERIA XALITZINTLA","Comercio al por menor de otros alimentos","0 a 5 personas",1.0,33.6]],"refloc":""},{"id":"008","etq":"8","loc":"0001","cuad":4,"u":1,"w":30.6,"h":76.3,"d":"M26.1 76.3L0.0 74.5L5.0 0.0L30.6 1.6L26.1 76.3Z","p":[5.0,0.0],"calles":{"norte":["Calle Fresia"],"sur":["Calle Sauce"],"oriente":["Calle Gardenia"],"poniente":["Calle Noche Buena"]},"col":"","ref":{"pob":53,"viv":14,"vivh":12,"hog":12,"sin":27,"imss":6,"issste":0,"issemym":0,"bien":16,"otra":4,"p0a2":6,"p60":null,"disc":0,"mef":17,"piso":0,"nodren":0,"aguafv":0},"fam":5,"filas":17,"s":[[0,"comercio","TIENDA VANESSA","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",12.5,75.4],[0,"comercio","TIENDITA ISABEL","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",1.6,50.1]],"refloc":""},{"id":"009","etq":"9","loc":"0001","cuad":3,"u":1,"w":89.1,"h":66.5,"d":"M13.1 0.0L89.1 39.4L69.7 66.5L0.0 23.8L13.1 0.0Z","p":[13.1,0.0],"calles":{"norte":["Calle Minas"],"sur":["Calle 15 de Septiembre"],"oriente":["Calle Constitución 6 de Enero"],"poniente":["Calle Las Águilas"]},"col":"","ref":{"pob":57,"viv":23,"vivh":16,"hog":16,"sin":34,"imss":9,"issste":null,"issemym":null,"bien":12,"otra":0,"p0a2":null,"p60":4,"disc":null,"mef":13,"piso":0,"nodren":0,"aguafv":0},"fam":7,"filas":27,"s":[[0,"comercio","ABARROTES SIN NOMBRE","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",6.3,12.5],[0,"comercio","PAPELERIA SIN NOMBRE","Comercio al por menor de artículos de papelería","0 a 5 personas",10.6,4.7]],"refloc":""},{"id":"010","etq":"10","loc":"0001","cuad":4,"u":1,"w":86.6,"h":329.4,"d":"M56.0 3.2L73.3 0.0L82.6 30.9L86.6 55.8L86.1 102.4L77.4 329.4L53.2 325.4L61.4 229.2L62.4 132.6L37.5 134.5L31.1 80.8L10.8 83.7L0.0 18.9L16.2 9.2L56.0 3.2Z","p":[0.0,18.9],"calles":{"norte":["Calle Benito Juárez"],"sur":["Calle Noche Buena","Calle Sauce"]},"col":"","ref":{"pob":120,"viv":33,"vivh":30,"hog":30,"sin":71,"imss":20,"issste":7,"issemym":0,"bien":22,"otra":0,"p0a2":5,"p60":11,"disc":5,"mef":34,"piso":4,"nodren":0,"aguafv":0},"fam":13,"filas":38,"s":[[4,"iglesia","CAPILLA DE NUESTRA SEÑORA DE LA ESPERANZA","Asociación religiosa","0 a 5 personas",86.2,94.2],[0,"comercio","ABARROTES EL GUERO","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",86.5,65.2],[0,"comercio","VENTA DE VERDURAS SIN NOMBRE","Comercio al por menor de frutas y verduras frescas","0 a 5 personas",80.7,245.2]],"refloc":""},{"id":"011","etq":"11","loc":"0001","cuad":3,"u":1,"w":85.3,"h":65.8,"d":"M17.2 0.0L85.3 42.0L66.8 65.8L0.0 28.0L17.2 0.0Z","p":[17.2,0.0],"calles":{"norte":["Calle 15 de Septiembre"],"sur":["Calle 16 de Septiembre"],"oriente":["Calle Constitución 6 de Enero"],"poniente":["Calle Las Águilas"]},"col":"","ref":{"pob":63,"viv":16,"vivh":13,"hog":13,"sin":20,"imss":17,"issste":4,"issemym":0,"bien":22,"otra":0,"p0a2":4,"p60":4,"disc":null,"mef":16,"piso":null,"nodren":0,"aguafv":0},"fam":6,"filas":19,"s":[[0,"comercio","MISCELANEA LA VENTANITA 16 DE SEPTIEMBRE","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",26.7,43.2]],"refloc":""},{"id":"013","etq":"13","loc":"0001","cuad":3,"u":1,"w":40.9,"h":64.3,"d":"M30.1 64.3L0.0 56.3L10.2 3.3L40.9 0.0L30.1 64.3Z","p":[10.2,3.3],"calles":{"norte":["Calle Sauce"],"sur":["Calle Amapola"],"oriente":["Calle Olivos"],"poniente":["Calle Las Águilas"]},"col":"","ref":{"pob":34,"viv":10,"vivh":9,"hog":9,"sin":21,"imss":5,"issste":0,"issemym":0,"bien":8,"otra":0,"p0a2":4,"p60":null,"disc":0,"mef":6,"piso":0,"nodren":null,"aguafv":null},"fam":4,"filas":13,"s":[[0,"comercio","ABARROTES SIN NOMBRE","Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas","0 a 5 personas",14.7,2.8],[0,"comercio","JARCIERIA SIN NOMBRE","Comercio al por menor de artículos para la limpieza","0 a 5 personas",35.8,30.4]],"refloc":""},{"id":"015","etq":"15","loc":"0001","cuad":4,"u":1,"w":30.4,"h":73.2,"d":"M30.4 1.1L23.2 73.2L0.0 70.0L8.2 0.0L30.4 1.1Z","p":[8.2,0.0],"calles":{"norte":["Calle Olivos","Calle Fresia"],"sur":["Calle Temistle","Calle Sauce"]},"col":"","ref":{"pob":52,"viv":14,"vivh":13,"hog":13,"sin":29,"imss":18,"issste":0,"issemym":0,"bien":5,"otra":0,"p0a2":3,"p60":null,"disc":0,"mef":17,"piso":null,"nodren":0,"aguafv":0},"fam":6,"filas":17,"s":[],"refloc":""}]}</script>
+<script>
+(function(){
+var D=JSON.parse(document.getElementById('datos').textContent);
+var ICON=D.iconos,CAT=D.categorias;
+function e(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function v(x){return x==null?'—':x.toLocaleString('es-MX');}
+function svgMz(m){
+  var W=m.w,H=m.h,L=Math.max(W,H,10),pad=L*0.22,fs=L*0.045;
+  var vb=[-pad,-pad,W+2*pad,H+2*pad].map(function(n){return n.toFixed(1);}).join(' ');
+  var s='<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">';
+  s+='<path class="mzp" d="'+m.d+'"/>';
+  var c=m.calles||{};
+  if(c.norte)s+='<text class="calle" x="'+(W/2)+'" y="'+(-pad*0.45)+'" font-size="'+fs+'">'+e(c.norte.join(' / '))+'</text>';
+  if(c.sur)s+='<text class="calle" x="'+(W/2)+'" y="'+(H+pad*0.45)+'" font-size="'+fs+'">'+e(c.sur.join(' / '))+'</text>';
+  if(c.poniente)s+='<text class="calle" transform="translate('+(-pad*0.45)+' '+(H/2)+') rotate(-90)" font-size="'+fs+'">'+e(c.poniente.join(' / '))+'</text>';
+  if(c.oriente)s+='<text class="calle" transform="translate('+(W+pad*0.45)+' '+(H/2)+') rotate(90)" font-size="'+fs+'">'+e(c.oriente.join(' / '))+'</text>';
+  var px=m.p[0],py=m.p[1],r=L*0.022;
+  s+='<circle class="part" cx="'+px+'" cy="'+py+'" r="'+r+'"/><text class="part-t" x="'+(px+r*1.6)+'" y="'+(py-r*1.6)+'" font-size="'+(fs*0.85)+'">Punto de partida ↻</text>';
+  var muchos=m.s.length>40;
+  m.s.forEach(function(x,i){
+    if(muchos&&x[1]==='comercio'){s+='<circle class="c-comercio" cx="'+x[5]+'" cy="'+x[6]+'" r="'+(fs*0.18)+'"/>';return;}
+    s+='<text class="st c-'+x[1]+'" x="'+x[5]+'" y="'+x[6]+'" font-size="'+(fs*(x[1]==='comercio'?0.8:1.05))+'">'+ICON[x[1]]+(i+1)+'</text>';
+  });
+  return s+'</svg>';
+}
+function frontal(m){
+  var r=m.ref||{},h='<section class="hoja frente" id="'+e(m.id)+'" data-id="'+e(m.id)+'" data-u="'+m.u+'" data-c="'+m.cuad+'">';
+  h+='<div class="cab"><div><h1>Croquis manzanero · Manzana '+e(m.etq)+'</h1><div class="lugar">'+e(D.municipio)+' · '+e(D.localidad)+(m.col?' · '+e(m.col):'')+'</div></div>';
+  h+='<div class="clave">Clave del AGEB: <b>'+e(D.clave)+'</b><br>No. de manzana: <b>'+e(m.id)+'</b><br>No. de viviendas: <span class="linea">&nbsp;</span> <small>('+(m.refloc?'localidad: ':'Censo 2020: ')+v(r.viv)+')</small></div></div>';
+  h+='<div class="datos"><div>Cuadrante: <b>'+m.cuad+'</b></div><div>Universo sugerido: <b>U'+m.u+'</b></div><div>Unidad: '+e(D.unidad)+'</div><div>TAPS / CS:</div>'
+    +'<div>Fecha de levantamiento:</div><div>Casas habitadas:</div><div>Casas deshabitadas:</div><div>Familias:</div></div>';
+  h+='<div class="dibujo"><div class="norte"><b>▲</b>N</div>'+svgMz(m)+'</div>';
+  h+='<div class="ley"><span><i style="background:#c0392b"></i>vivienda sin seguridad social (rojo)</span><span><i style="background:#5a9e2f"></i>vivienda con seguridad social (verde)</span>'
+    +'<span>Numera las casas desde el punto de partida en el sentido de las manecillas del reloj ↻</span></div>';
+  h+='<h2>'+(m.refloc?'Censo 2020 de la localidad '+e(m.refloc)+' (ITER, INEGI: toda la localidad, no solo esta manzana)':'Censo 2020 en esta manzana (referencia, INEGI)')+'</h2><table class="ref"><tr><th>Habitantes</th><th>Viviendas</th><th>Hogares</th><th>Sin derecho&shy;habiencia</th><th>IMSS</th><th>ISSSTE</th><th>ISSEMYM</th><th>IMSS-Bienestar / S.P.</th><th>Menores de 3</th><th>60 y más</th><th>Con discapacidad</th><th>Mujeres 15-49</th></tr>'
+    +'<tr><td>'+[r.pob,r.viv,r.hog,r.sin,r.imss,r.issste,r.issemym,r.bien,r.p0a2,r.p60,r.disc,r.mef].map(v).join('</td><td>')+'</td></tr></table>';
+  if(m.s.length){
+    h+='<h2>Lo que INEGI ya registra en esta manzana: verifícalo y dibújalo ('+m.s.length+')</h2><table><tr><th>#</th><th>Sitio</th><th>Tipo</th><th>Dato del manual</th><th>En croquis general</th><th class="chk">¿Sigue? ✓ / ✗</th></tr>';
+    m.s.forEach(function(x,i){
+      var dato=x[1]==='escuela'?'Alumnos: ______'+(x[4]?' · personal '+x[4]:''):x[1]==='industria'?'Trabajadores: '+(x[4]||'______'):x[1]==='mercado'?(x[4]||''):(x[4]?'Personal: '+x[4]:'');
+      h+='<tr><td class="c-'+x[1]+'">'+ICON[x[1]]+(i+1)+'</td><td>'+e(x[2])+'</td><td>'+e(x[3])+'</td><td>'+e(dato)+'</td><td>'+(x[0]?ICON[x[1]]+x[0]:'')+'</td><td></td></tr>';
+    });
+    h+='</table>';
+  } else h+='<div class="fuente">INEGI no tiene establecimientos registrados en esta manzana: anota los que encuentres.</div>';
+  h+='<div class="fuente">Fuentes: INEGI, Marco Geoestadístico 2025 (manzana y calles), DENUE 2025 y Censo de Población y Vivienda 2020. Los datos del censo son de toda la manzana, no de cada casa. '
+    +'Familias de población abierta estimadas: '+v(m.fam)+'.</div></section>';
+  return h;
+}
+function posterior(m){
+  var h='',n=m.filas,pag=Math.ceil(n/D.filas);
+  for(var p=0;p<pag;p++){
+    h+='<section class="hoja reverso" data-id="'+e(m.id)+'" data-u="'+m.u+'" data-c="'+m.cuad+'"><div class="cab"><div><h1>Censo poblacional · Manzana '+e(m.etq)+'</h1><div class="lugar">Cara posterior'+(pag>1?' · hoja '+(p+1)+' de '+pag:'')+'</div></div>'
+      +'<div class="clave">Clave del AGEB: <b>'+e(D.clave)+'</b><br>No. de manzana: <b>'+e(m.id)+'</b><br>No. de viviendas: <span class="linea">&nbsp;</span></div></div>';
+    h+='<table class="censo"><tr><th>N.º casa</th><th style="width:34%">Nombre del responsable</th><th>Integrantes</th><th>Sin seg.</th><th>IMSS</th><th>ISSSTE</th><th>ISSEMYM</th><th>IMSS-Bienestar (S.P.)</th><th>Otra</th><th style="width:20%">Riesgos / observaciones</th></tr>';
+    for(var i=p*D.filas+1;i<=Math.min(n,(p+1)*D.filas);i++)h+='<tr><td class="n">'+i+'</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+    h+='</table><div class="fuente">Marca con ✗ la derechohabiencia de cada casa. La casa sin seguridad social va en rojo en el croquis y la que tiene seguridad social en verde. Estos datos son nominales: la hoja llena se resguarda en la unidad.</div></section>';
+  }
+  return h;
+}
+var cont=document.getElementById('hojas');
+cont.innerHTML=D.manzanas.map(function(m){return frontal(m)+posterior(m);}).join('');
+var selU=document.getElementById('fU'),selC=document.getElementById('fC'),inp=document.getElementById('fM'),rev=document.getElementById('fR'),cnt=document.getElementById('cnt');
+function rango(t){
+  t=(t||'').trim();if(!t)return null;var ok={};
+  t.split(/[ ,;]+/).forEach(function(p){
+    var m=p.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(m){for(var i=+m[1];i<=+m[2];i++)ok[i]=1;}else if(/^\d+$/.test(p))ok[+p]=1;else ok[p.toLowerCase()]=1;
+  });return ok;
+}
+function filtrar(){
+  var u=selU.value,c=selC.value,r=rango(inp.value),n=0;
+  document.querySelectorAll('.hoja').forEach(function(s){
+    var id=s.dataset.id,num=parseInt(id.split('-').pop(),10);
+    var ok=(!u||s.dataset.u===u)&&(!c||s.dataset.c===c)&&(!r||r[num]||r[id.toLowerCase()]);
+    if(s.classList.contains('reverso')&&!rev.checked)ok=false;
+    s.classList.toggle('oculta',!ok);if(ok&&s.classList.contains('frente'))n++;
+  });
+  cnt.textContent=n;
+}
+[selU,selC,rev].forEach(function(x){x.addEventListener('change',filtrar);});inp.addEventListener('input',filtrar);
+filtrar();
+if(location.hash){var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)setTimeout(function(){t.scrollIntoView();},50);}
+})();
+</script>
+</body></html>

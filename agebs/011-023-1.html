@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AGEB 023-1 · Atenco</title><style>
+@page{size:letter portrait;margin:12mm}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;color:#1b1b1b;margin:0;background:#f3efe8}
+.barra{position:sticky;top:0;z-index:20;background:#6E1727;color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.barra a,.barra button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 11px;font:600 13px inherit;cursor:pointer;text-decoration:none}
+.barra button.pri,.barra a.pri{background:#B78D55;border-color:#B78D55;color:#1b1b1b;font-weight:700}
+.barra input{border:none;border-radius:8px;padding:7px 10px;font:600 13px inherit;width:130px;color:#1b1b1b}
+.ficha{max-width:216mm;margin:8px auto 0;background:#fff;border:2px solid #8A1E32;border-radius:10px;padding:10px 14px;display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ficha.on{display:flex}
+.ficha b{color:#8A1E32;font-size:15px}
+.ficha button{background:#8A1E32;color:#fff;border:none;border-radius:8px;padding:7px 12px;font:700 13px inherit;cursor:pointer}
+.ficha button.sec{background:#f0ece7;color:#2d2926}
+.visor{overflow:auto;border:1pt solid #ccc;border-radius:4pt;background:#fff}
+.visor svg{width:100%;height:auto;max-height:172mm;display:block;border:none;transition:transform .12s;transform-origin:top left}
+.hoja{background:#fff;width:min(216mm,100%);min-height:279mm;margin:10px auto;padding:12mm;box-shadow:0 2px 10px #0002;page-break-after:always}
+@media screen and (max-width:720px){table{display:block;overflow-x:auto;max-width:100%}}
+@media (max-width:720px){.hoja{padding:12px;min-height:auto;margin:6px auto}.campos{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}.hoja{margin:0;box-shadow:none;width:auto;min-height:auto;padding:0}.no-print{display:none!important}.visor{overflow:visible;border:1pt solid #ccc}.visor svg{transform:none!important;width:100%!important}}
+h1{font-size:20pt;margin:0;color:#8A1E32}
+h1 small{font-size:11pt;color:#555;font-weight:600;margin-left:6pt}
+h2{font-size:11.5pt;color:#8A1E32;margin:9pt 0 3pt}
+.sub{font-size:9pt;color:#555;margin:3pt 0 6pt}
+.clave{display:inline-block;background:#FFF6B3;border:1.2pt solid #9a8a2a;padding:3pt 8pt;font-size:9.5pt;margin:3pt 0 5pt}
+.kpi{display:flex;gap:5pt;margin-bottom:6pt;flex-wrap:wrap}
+.kpi div{flex:1 1 90px;border:1.5pt solid #B78D55;border-radius:6pt;padding:3pt 7pt}
+.kpi b{display:block;font-size:14pt}
+.kpi span{font-size:8pt;color:#555}
+.ag{fill:none;stroke:#8A1E32;stroke-width:3;vector-effect:non-scaling-stroke}
+.mz{fill:#efe6d6;stroke:#555;stroke-width:.7;vector-effect:non-scaling-stroke;cursor:pointer}
+.mz:hover{fill:#e4cfa8}
+.mz.vacia{fill:#fff;stroke-dasharray:3 2}
+.mz.sel{fill:#FDE68A;stroke:#8A1E32;stroke-width:2.2}
+.mz.rec{fill:#BBF7D0;stroke:#166534;stroke-width:1.2}
+.ver-univ .mz.u1{fill:#fde68a}.ver-univ .mz.u2{fill:#bfdbfe}.ver-univ .mz.u3{fill:#bbf7d0}.ver-univ .mz.u4{fill:#fecaca}.ver-univ .mz.u5{fill:#ddd6fe}.ver-univ .mz.u6{fill:#fed7aa}.ver-univ .mz.u7{fill:#a5f3fc}.ver-univ .mz.u8{fill:#f5d0fe}
+.vias .via{fill:none;stroke:#64748b;stroke-width:.9;stroke-opacity:.55;vector-effect:non-scaling-stroke;pointer-events:none}
+.cols .col{fill:none;stroke:#7c3aed;stroke-width:1.4;stroke-dasharray:5 3;vector-effect:non-scaling-stroke;pointer-events:none}
+.barr{fill:none;vector-effect:non-scaling-stroke}
+.barr.rio{stroke:#2563eb;stroke-width:2.2;stroke-dasharray:7 3}
+.barr.canal{stroke:#0284c7;stroke-width:1.8}
+.barr.tren{stroke:#111;stroke-width:2.4;stroke-dasharray:2 4}
+.barr.carr{stroke:#9ca3af;stroke-width:3.2;stroke-opacity:.8}
+.barr.agua{fill:#bfdbfe;stroke:#2563eb;stroke-width:1}
+.cuad{fill:none;stroke:#8A1E32;stroke-width:1.3;stroke-dasharray:9 5;vector-effect:non-scaling-stroke;pointer-events:none}
+.refp{fill:#fff;stroke:#8A1E32;stroke-width:2;vector-effect:non-scaling-stroke}
+.qn circle{fill:#fff;stroke:#8A1E32;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.qn text,.sol text{text-anchor:middle;dominant-baseline:central;font-weight:800;fill:#8A1E32}
+.sol text{fill:#b45309}
+.lpr circle{fill:#111}.lpr text{dominant-baseline:central;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:.3em}
+.rot-vias text{text-anchor:middle;dominant-baseline:central;fill:#334155;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:.28em;pointer-events:none}
+.rot-cols text{text-anchor:middle;dominant-baseline:central;fill:#5b21b6;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:.3em;pointer-events:none}
+.et text{text-anchor:middle;dominant-baseline:central;font-weight:700;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:.25em;pointer-events:none}
+.sits text{text-anchor:middle;dominant-baseline:central;font-weight:800;paint-order:stroke;stroke:#fff;stroke-width:.3em}
+.sin-vias .vias,.sin-vias .rot-vias{display:none}
+.sin-sitios .sits{display:none}
+.esc rect,.norte path{fill:#111}
+.esc text,.norte text{text-anchor:middle;font-weight:700}
+.ley{font-size:8pt;color:#444;margin-top:4pt;display:flex;gap:4pt 11pt;flex-wrap:wrap}
+.ley i{display:inline-block;width:12pt;height:9pt;border:1pt solid #555;vertical-align:middle;margin-right:3pt}
+.ley b{font-weight:800}
+.campos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3pt 14pt;font-size:8.5pt;margin-top:6pt}
+.campos div{border-bottom:1pt solid #999;padding:7pt 0 2pt}
+table{width:100%;border-collapse:collapse;font-size:8.5pt;margin-top:4pt}
+th{background:#8A1E32;color:#fff;font-size:7.5pt;padding:3pt;border:1pt solid #8A1E32}
+td{border:1pt solid #bbb;padding:0 4pt;height:18pt}
+td.n{text-align:center;font-weight:700}
+td.v{text-align:right}
+tr.vacia td{color:#999}
+tr.grupo td{background:#f3ece1;font-weight:700;color:#8A1E32;height:auto;padding:3pt 4pt}
+.sit td{height:auto;padding:2pt 4pt;vertical-align:top}
+tr.sel-fila td{background:#FEF3C7}
+tr.rec-fila td{background:#DCFCE7}
+.fuente{font-size:7.5pt;color:#666;margin-top:5pt}
+.c-salud{fill:#b91c1c;color:#b91c1c}.c-farmacia{fill:#db2777;color:#db2777}.c-escuela{fill:#1d4ed8;color:#1d4ed8}
+.c-industria{fill:#4b5563;color:#4b5563}.c-mercado{fill:#c2410c;color:#c2410c}.c-veterinario{fill:#15803d;color:#15803d}
+.c-iglesia{fill:#6d28d9;color:#6d28d9}.c-gobierno{fill:#0e7490;color:#0e7490}.c-referencia{fill:#57534e;color:#57534e}
+.c-comercio{fill:#a16207;color:#a16207}
+</style></head><body data-ageb="011-023-1"><div class="barra no-print"><a href="../territorio.html">← Territorio AGEB</a><input id="inpBuscar" type="search" placeholder="Manzana (ej. 12)" aria-label="Buscar manzana"><button type="button" id="zMas">Zoom +</button><button type="button" id="zMenos">Zoom −</button><button type="button" id="zReset">Ajustar</button><button type="button" id="btnVias">Ocultar calles</button><button type="button" id="btnSit">Ocultar sitios</button><button type="button" id="btnUniv">Ver universos</button><a class="pri" href="011-023-1-manzanero.html">Croquis manzanero →</a><button type="button" class="pri" onclick="window.print()">Imprimir / PDF</button></div><div id="fichaMza" class="ficha no-print"><span id="fichaTxt"></span><div><button type="button" id="btnRec">Marcar recorrida</button> <a id="lnkMz" data-base="011-023-1-manzanero.html" href="011-023-1-manzanero.html" class="sec" style="padding:7px 10px">Hoja manzanera</a> <button type="button" id="btnCerrarF" class="sec">Cerrar</button></div></div><section class="hoja"><h1>AGEB 023-1 <small>Croquis general · Atenco · San Salvador Atenco</small></h1><div class="clave">Clave del AGEB: <b>150110001-023-1</b> · Número de manzanas: <b>3</b> · Punto de referencia: <b>Tierra de Beulah</b></div><div class="sub">Manzanas identificadas, vialidades, cuadrantes y sitios de interés (INEGI) · Unidad: CEAPS SAN SALVADOR ATENCO. Toca una manzana en pantalla para consultarla o abrir su hoja manzanera; imprime en carta para campo.</div><div class="kpi"><div><b>3</b><span>manzanas (INEGI 2025)</span></div><div><b>82</b><span>viviendas habitadas (2020)</span></div><div><b>306</b><span>habitantes (2020)</span></div><div><b>38</b><span>familias de población abierta (est.)</span></div><div><b>1</b><span>universo de ~500 familias</span></div><div><b>3</b><span>sitios del manual</span></div><div class="no-print"><b id="cntRec">0</b><span>recorridas (en este equipo)</span></div></div><div class="visor"><svg id="croquisSvg" viewBox="0 0 824 603" xmlns="http://www.w3.org/2000/svg"><path class="ag" d="M523.7 114.3L753.5 461.8L639.2 529.4L619.9 536.4L599.1 537.8L483.1 508.1L321.0 471.5L48.4 416.7L31.3 424.3L29.0 402.7L30.2 387.5L64.7 188.0L79.6 85.9L84.8 88.7L515.6 116.6L523.7 114.3Z"/><path class="mz u1" data-mza="001" data-etq="1" data-viv="18" data-pob="85" data-u="1" data-c="1" d="M503.5 373.8L45.0 339.9L61.1 251.1L525.9 279.8L503.5 373.8Z"><title>Manzana 001: 18 viviendas, 85 hab. · cuadrante 1 · universo U1</title></path><path class="mz u1" data-mza="002" data-etq="2" data-viv="13" data-pob="55" data-u="1" data-c="1" d="M555.4 169.9L747.8 459.8L626.1 529.0L596.7 533.1L491.1 503.5L33.0 408.6L40.6 350.7L514.5 382.2L550.0 211.9L71.3 185.7L81.8 108.1L85.6 93.7L522.4 120.1L555.4 169.9Z"><title>Manzana 002: 13 viviendas, 55 hab. · cuadrante 1 · universo U1</title></path><path class="mz u1" data-mza="004" data-etq="4" data-viv="16" data-pob="46" data-u="1" data-c="1" d="M526.7 275.1L62.3 244.9L70.4 191.1L541.0 220.6L526.7 275.1Z"><title>Manzana 004: 16 viviendas, 46 hab. · cuadrante 1 · universo U1</title></path><g class="esc"><rect x="312" y="569" width="200" height="5.2"/><text x="412" y="566" font-size="13.5">200 m</text></g><g class="norte"><path d="M29 60L39 29L50 60L39 52Z"/><text x="39" y="77" font-size="14.5">N</text></g><g id="capaVias" class="vias"><path class="via" d="M54.6 247.6L64.7 188.0"><title>Calle San Antonio</title></path><path class="via" d="M531.1 277.9L54.6 247.6"><title>Calle Girasoles</title></path><path class="via" d="M-127.4 176.6L66.3 175.2"></path><path class="via" d="M753.5 461.8L749.9 456.3L710.1 395.8L664.7 326.9L626.7 269.2L556.7 164.0L523.7 114.3"><title>Calle Rubén Jaramillo</title></path><path class="via" d="M531.1 277.9L507.6 377.9"></path><path class="via" d="M45.3 304.2L-137.3 301.4"></path><path class="via" d="M64.7 188.0L66.3 175.2"><title>Calle San Antonio</title></path><path class="via" d="M45.3 304.2L54.6 247.6"><title>Calle San Antonio</title></path><path class="via" d="M37.6 344.4L45.3 304.2"><title>Calle San Antonio</title></path><path class="via" d="M31.3 424.3L31.0 421.8L30.6 418.3"><title>Calle San Antonio</title></path><path class="via" d="M545.8 216.5L531.1 277.9"></path><path class="via" d="M545.8 216.5L379.7 206.6L64.7 188.0"><title>Calle Pirules</title></path><path class="via" d="M507.6 377.9L37.6 344.4"><title>Calle San Antonio</title></path><path class="via" d="M-84.0 371.5L-44.4 358.0L30.6 418.3"></path><path class="via" d="M30.6 418.3L29.0 402.7L30.2 387.5L37.6 344.4"><title>Calle San Antonio</title></path><path class="via" d="M79.6 85.9L109.8 -29.7"><title>Calle San Antonio</title></path><path class="via" d="M-21.7 585.5L-10.5 545.7L-2.9 503.0L7.8 464.2L23.2 427.3L31.3 424.3"><title>Calle Canal Xalapango</title></path><path class="via" d="M523.7 114.3L431.3 -24.7"><title>Calle Rubén Jaramillo</title></path><path class="via" d="M31.3 424.3L48.4 416.7L321.0 471.5L483.1 508.1L545.6 523.9L599.1 537.8L619.9 536.4L639.2 529.4L753.5 461.8"><title>Calle Calzada Zapotlán</title></path><path class="via" d="M79.6 85.9L84.8 88.7L515.6 116.6L523.7 114.3"></path><path class="via" d="M66.3 175.2L79.6 85.9"><title>Calle San Antonio</title></path></g><g class="cuads"><path class="cuad" d="M219 0V603M0 372H824"/><circle class="refp" cx="219" cy="372" r="9.3"><title>Punto de referencia: Tierra de Beulah</title></circle><g class="qn"><circle cx="779" cy="45" r="15.5"/><text x="779" y="45" font-size="18.6">1</text></g><g class="qn"><circle cx="779" cy="558" r="15.5"/><text x="779" y="558" font-size="18.6">2</text></g><g class="qn"><circle cx="45" cy="558" r="15.5"/><text x="45" y="558" font-size="18.6">3</text></g><g class="qn"><circle cx="96" cy="45" r="15.5"/><text x="96" y="45" font-size="18.6">4</text></g><g class="sol"><text x="801" y="360" font-size="24.8">☀</text><text x="801" y="385" font-size="9.8">Oriente</text></g></g><g id="capaRotVias" class="rot-vias"><text x="293" y="263" font-size="9.8">Calle Girasoles</text><text x="273" y="361" font-size="9.8">Calle San Antonio</text><text x="222" y="197" font-size="9.8">Calle Pirules</text><text x="185" y="444" font-size="9.8">Calle Calzada Zapotlán</text><text x="477" y="45" font-size="9.8">Calle Rubén Jaramillo</text><text x="2" y="484" font-size="9.8">Calle Canal Xalapango</text></g><g class="et"><text x="286" y="311" font-size="21.7">1</text><text x="411" y="324" font-size="21.7">2</text><text x="301" y="233" font-size="21.7">4</text></g><g id="capaSitios" class="sits"><text class="c-salud" x="230" y="262" font-size="10.9"><title>1. CONSULTORIOS DENTALES GALLEGOS RAMIREZ (Consultorio dental (privado))</title>✚1</text><text class="c-iglesia" x="53" y="296" font-size="10.9"><title>2. IGLESIA CRISTIANA BEULAN (Asociación religiosa)</title>✝2</text><text class="c-iglesia" x="219" y="372" font-size="10.9"><title>3. Tierra de Beulah (Templo)</title>✝3</text></g></svg></div><div class="ley"><span><i style="background:#efe6d6"></i>manzana con viviendas (2020)</span><span><i style="background:#fff;border-style:dashed"></i>sin viviendas o sin dato</span><span><i style="border:2pt solid #8A1E32"></i>límite del AGEB</span><span><i style="border:none;border-top:2pt solid #64748b;height:0"></i>vialidades</span><span><i style="border:none;border-top:2pt dashed #8A1E32;height:0"></i>cuadrantes 1 a 4 desde el punto de referencia (sentido de las manecillas del reloj)</span><span><b class="c-salud">✚</b> clínicas y servicios de salud</span><span><b class="c-iglesia">✝</b> iglesias y templos</span></div><div class="campos"><div>Unidad de salud:</div><div>TAPS / Cuidadora(s):</div><div>Fecha de elaboración:</div><div>Viviendas encontradas:</div><div>Viviendas deshabitadas:</div><div>Familias en riesgo:</div></div><div class="fuente">Fuente: INEGI, Marco Geoestadístico 2025 (AGEB, manzanas, vialidades, servicios y barreras), DENUE 2025 y Censo de Población y Vivienda 2020. 0 manzanas sin dato censal. Generado el 16/12/2026 para la Coordinación de Promoción de la Salud, JS XIX Texcoco.</div></section><section class="hoja"><h1>AGEB 023-1 <small>Sitios de interés · Atenco</small></h1><table><tr><th>#</th><th style="width:34%">Sitio</th><th>Tipo</th><th>Manzana</th><th>Cuad.</th><th>Dato del manual</th><th>✓ / ✗</th></tr><tr class="grupo"><td colspan="7">Universos sugeridos de ~500 familias de población abierta (referencia para revisar con la coordinación; no mueve AGEB ni personal)</td></tr><tr class="sit"><td class="n">U1</td><td colspan="2">3 manzanas · 22 familias</td><td colspan="4">001, 004, 002</td></tr><tr class="grupo"><td colspan="7"><span class="c-salud">✚</span> Clínicas y servicios de salud</td></tr><tr class="sit"><td class="n c-salud">✚1</td><td>CONSULTORIOS DENTALES GALLEGOS RAMIREZ<br><small>Calle Girasoles S/N</small></td><td>Consultorio dental (privado)</td><td class="n">001</td><td class="n">1</td><td>Personal: 0 a 5 personas</td><td></td></tr><tr class="grupo"><td colspan="7"><span class="c-iglesia">✝</span> Iglesias y templos</td></tr><tr class="sit"><td class="n c-iglesia">✝2</td><td>IGLESIA CRISTIANA BEULAN<br><small>Calle San Antonio S/N</small></td><td>Asociación religiosa</td><td class="n">001</td><td class="n">1</td><td>Personal: 6 a 10 personas</td><td></td></tr><tr class="sit"><td class="n c-iglesia">✝3</td><td>Tierra de Beulah<br><small></small></td><td>Templo</td><td class="n">002</td><td class="n">1</td><td></td><td></td></tr><tr class="grupo"><td colspan="7">Comercios, servicios, farmacias y talleres registrados en el DENUE (van con nombre en el croquis manzanero de cada manzana)</td></tr><tr class="sit"><td></td><td colspan="6">5 comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas · 3 talleres e industria de 0 a 5 personas · 2 comercio al por menor en ferreterías y tlapalerías · 2 salones y clínicas de belleza y peluquerías · 1 comercio al por menor de carne de aves · 1 comercio al por menor de artículos para la limpieza</td></tr></table><div class="fuente">Escuelas, industrias, clínicas públicas y privadas, consultorios veterinarios, mercados y tianguis, iglesias y barreras naturales, como pide el manual. Fuentes: INEGI, DENUE 2025 y Marco Geoestadístico 2025; unidades del catálogo JST. Marca ✓ si el sitio sigue ahí o ✗ si ya no, y anota el número de alumnos o trabajadores que te informen.</div></section><section class="hoja"><h1>AGEB 023-1 <small>Registro de manzanas · Atenco</small></h1><table><tr><th>Manzana</th><th>Cuad.</th><th>Univ.</th><th>Viv. hab.<br>2020</th><th>Habitantes<br>2020</th><th>Familias<br>pobl. abierta</th><th>Sitios<br>INEGI</th><th>Viviendas<br>encontradas</th><th>Familias<br>registradas</th><th>1.ª visita</th><th>2.ª visita</th><th style="width:20%">Riesgos / observaciones</th></tr><tr data-mza="001"><td class="n">001</td><td class="n">1</td><td class="n">U1</td><td class="v">18</td><td class="v">85</td><td class="v">8</td><td class="v">4</td><td></td><td></td><td></td><td></td><td></td></tr><tr data-mza="002"><td class="n">002</td><td class="n">1</td><td class="n">U1</td><td class="v">13</td><td class="v">55</td><td class="v">6</td><td class="v">13</td><td></td><td></td><td></td><td></td><td></td></tr><tr data-mza="004"><td class="n">004</td><td class="n">1</td><td class="n">U1</td><td class="v">16</td><td class="v">46</td><td class="v">7</td><td class="v"></td><td></td><td></td><td></td><td></td><td></td></tr></table><div class="fuente">Viviendas y habitantes: Censo de Población y Vivienda 2020 (INEGI); en blanco cuando INEGI no publica el dato. Familias de población abierta = viviendas habitadas × proporción sin derechohabiencia de la AGEB (estimación). Sitios INEGI: establecimientos del DENUE y de la cartografía en la manzana. Las demás columnas las llena el TAPS o la Cuidadora en campo.</div></section>
+<script>
+(function(){
+  var svg=document.getElementById('croquisSvg'),key='ageb_rec_'+document.body.dataset.ageb;
+  var rec={};try{rec=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
+  var zoom=1,selMza='';
+  function guardar(){try{localStorage.setItem(key,JSON.stringify(rec));}catch(e){}}
+  function pintarRec(){
+    var n=0;
+    document.querySelectorAll('.mz').forEach(function(p){
+      var id=p.dataset.mza,on=!!rec[id];if(on)n++;
+      p.classList.toggle('rec',on);
+    });
+    document.querySelectorAll('tr[data-mza]').forEach(function(tr){tr.classList.toggle('rec-fila',!!rec[tr.dataset.mza]);});
+    var c=document.getElementById('cntRec');if(c)c.textContent=n;
+  }
+  function seleccionar(p){
+    if(!p)return;
+    document.querySelectorAll('.mz.sel').forEach(function(x){x.classList.remove('sel');});
+    document.querySelectorAll('tr.sel-fila').forEach(function(x){x.classList.remove('sel-fila');});
+    p.classList.add('sel');selMza=p.dataset.mza;
+    var tr=document.querySelector('tr[data-mza="'+selMza+'"]');if(tr)tr.classList.add('sel-fila');
+    var viv=p.dataset.viv===''?'sin dato':p.dataset.viv,pob=p.dataset.pob===''?'sin dato':p.dataset.pob;
+    document.getElementById('fichaTxt').innerHTML='<b>Manzana '+selMza+'</b> · '+viv+' viviendas habitadas · '+pob+' habitantes (Censo 2020)'
+      +(p.dataset.c?' · cuadrante '+p.dataset.c:'')+(p.dataset.u?' · universo U'+p.dataset.u:'');
+    var b=document.getElementById('btnRec');
+    b.textContent=rec[selMza]?'Quitar marca recorrida':'Marcar recorrida';
+    var h=document.getElementById('lnkMz');if(h)h.href=h.dataset.base+'#'+encodeURIComponent(selMza);
+    document.getElementById('fichaMza').classList.add('on');
+  }
+  document.querySelectorAll('.mz').forEach(function(p){p.addEventListener('click',function(){seleccionar(p);});});
+  document.getElementById('btnRec').addEventListener('click',function(){
+    if(!selMza)return;if(rec[selMza])delete rec[selMza];else rec[selMza]=1;
+    guardar();pintarRec();
+    this.textContent=rec[selMza]?'Quitar marca recorrida':'Marcar recorrida';
+  });
+  document.getElementById('btnCerrarF').addEventListener('click',function(){
+    document.getElementById('fichaMza').classList.remove('on');
+    document.querySelectorAll('.mz.sel').forEach(function(x){x.classList.remove('sel');});
+  });
+  document.getElementById('inpBuscar').addEventListener('input',function(){
+    var q=this.value.trim().replace(/^0+/,'');if(!q)return;
+    var p=Array.prototype.find.call(document.querySelectorAll('.mz'),function(x){
+      var m=x.dataset.mza.replace(/^0+/,''),e=x.dataset.etq.replace(/^0+/,'');
+      return m===q||e===q||x.dataset.mza.toLowerCase().indexOf(q.toLowerCase())!==-1;
+    });
+    if(p){seleccionar(p);p.scrollIntoView({behavior:'smooth',block:'center',inline:'center'});}
+  });
+  function aplicarZoom(){svg.style.width=(zoom*100)+'%';svg.style.maxHeight=zoom>1?'none':'172mm';}
+  document.getElementById('zMas').addEventListener('click',function(){zoom=Math.min(3.5,+(zoom+0.5).toFixed(1));aplicarZoom();});
+  document.getElementById('zMenos').addEventListener('click',function(){zoom=Math.max(1,+(zoom-0.5).toFixed(1));aplicarZoom();});
+  document.getElementById('zReset').addEventListener('click',function(){zoom=1;aplicarZoom();});
+  document.getElementById('btnVias').addEventListener('click',function(){
+    var off=svg.classList.toggle('sin-vias');this.textContent=off?'Mostrar calles':'Ocultar calles';
+  });
+  var bs=document.getElementById('btnSit');if(bs)bs.addEventListener('click',function(){
+    var off=svg.classList.toggle('sin-sitios');this.textContent=off?'Mostrar sitios':'Ocultar sitios';
+  });
+  var bu=document.getElementById('btnUniv');if(bu)bu.addEventListener('click',function(){
+    var on=svg.classList.toggle('ver-univ');this.textContent=on?'Quitar universos':'Ver universos';
+  });
+  pintarRec();
+})();
+</script>
+</body></html>
