@@ -62,10 +62,10 @@
         </nav>
         <h1 class="ph-title">Territorio y Croquis (AGEB)</h1>
         <p class="ph-desc">
-          Consulta e imprime los dos croquis del manual para cada una de las 370 AGEB de la Jurisdicción Sanitaria
-          XIX Texcoco: el <b>croquis general</b> (manzanas identificadas, cuadrantes, escuelas, clínicas, iglesias,
-          mercados, industrias, veterinarios y barreras naturales) y el <b>croquis manzanero</b> (una hoja por
-          manzana con su censo poblacional).
+          Consulta e imprime, en los formatos oficiales del manual del TAPS y CS, la carpeta de cada una de las 370 AGEB
+          de la Jurisdicción Sanitaria XIX Texcoco: el <b>croquis general</b> (manzanas identificadas, cuadrantes y
+          sitios de interés con los símbolos del manual), el <b>croquis manzanero</b> (cara frontal y censo poblacional
+          por manzana) y la <b>Tarjeta de Visita Familiar</b> (217B20000-502-15) con los datos de la manzana ya anotados.
         </p>
       </div>
     </div>
@@ -75,7 +75,7 @@
         <p>
           <strong>Ligero para campo:</strong> cada AGEB se abre por separado (~60 KB en promedio). El croquis general
           permite buscar manzanas y marcar recorridos en tu teléfono; el manzanero se filtra por universo, cuadrante o
-          número de manzana antes de imprimir en hoja carta. Fuentes: INEGI (Marco Geoestadístico 2025, DENUE 2025 y
+          número de manzana antes de imprimir en hoja carta, y las tarjetas se imprimen por manzana y rango de casas. Fuentes: INEGI (Marco Geoestadístico 2025, DENUE 2025 y
           Censo 2020). Sin datos nominales de personal ni pacientes.
         </p>
       </div>
@@ -141,8 +141,8 @@
           </div>
           <div class="ag-caja">
             <h3>Índice tabular y catálogo CSV</h3>
-            <p>Lista directa de todos los croquis (general y manzanero) y tabla por manzana con cuadrante, universo sugerido, viviendas, habitantes, familias de población abierta y sitios INEGI, para planeación en unidad.</p>
-            <a class="ag-btn-sec" href="agebs/index.html" target="_blank" rel="noopener">Ver índice simple</a>
+            <p>Carpeta concentradora: lista de todos los croquis (general y manzanero) y tarjetas, y tabla por manzana con cuadrante, universo sugerido, viviendas, habitantes, familias de población abierta y sitios INEGI, para planeación en unidad.</p>
+            <a class="ag-btn-sec" href="agebs/index.html" target="_blank" rel="noopener">Ver carpeta concentradora</a>
             <a class="ag-btn-sec" href="agebs/manzanas.csv" download style="margin-left:8px">Descargar manzanas.csv</a>
           </div>
         </div>
@@ -156,7 +156,7 @@
   <script src="assets/data/recursos.js?v=20261008a"></script>
   <script src="components.js?v=20261008a"></script>
   <script src="script.js?v=20261008a"></script>
-  <script src="agebs/catalogo.js?v=20261216a"></script>
+  <script src="agebs/catalogo.js?v=20261220a"></script>
   <script>
   (function () {
     var lista = Array.isArray(window.CATALOGO_AGEBS) ? window.CATALOGO_AGEBS : [];
@@ -207,6 +207,7 @@
           '<span><b>' + miles(a.pob) + '</b> hab. 2020</span></div>' +
           '<div class="ag-acc"><a class="ag-btn" href="agebs/' + esc(a.archivo) + '" target="_blank" rel="noopener">Croquis general</a>' +
           (a.manzanero ? '<a class="ag-btn-sec" href="agebs/' + esc(a.manzanero) + '" target="_blank" rel="noopener">Croquis manzanero</a>' : '') +
+          (a.tarjetas ? '<a class="ag-btn-sec" href="agebs/' + esc(a.tarjetas) + '" target="_blank" rel="noopener">Tarjetas de visita</a>' : '') +
           '</div>' +
           '</article>';
       }).join('');

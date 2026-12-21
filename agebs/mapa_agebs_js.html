@@ -9,16 +9,22 @@
 --ok:#2E7D4F;--parcial:#D9A21B;--desc:#C0392B;--sindato:#9AA3AD;--fuera:#6b7280}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:Montserrat,'Segoe UI',system-ui,sans-serif;color:var(--tinta);background:var(--fondo)}
-header{height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;background:#fff;border-bottom:4px solid var(--guinda)}
-header h1{font-size:20px;margin:0;font-weight:800;letter-spacing:-.01em}
+header{height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;background:#fff;border-bottom:3px solid var(--oro);box-shadow:inset 0 -6px 0 -3px var(--guinda)}
+header .logos{height:38px;width:auto;display:block}
+header .div{width:1px;height:36px;background:var(--linea)}
+header h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 header h1 em{font-style:normal;color:var(--guinda)}
-header .src{margin-left:auto;font-size:12px;color:var(--gris);text-align:right;line-height:1.35}
+header .src{margin-left:auto;font-size:11px;color:var(--gris);text-align:right;line-height:1.35}
+@media (max-width:1560px){header .src{display:none}}
+.fuentes{font-size:11.5px;color:var(--gris);line-height:1.4;border-top:1px solid var(--linea);margin-top:10px;padding-top:8px}
 main{display:grid;grid-template-columns:1fr 400px;height:calc(100% - 64px)}
 @media (max-width:760px){
   html,body{height:auto}
   header{height:auto;min-height:52px;padding:8px 12px;gap:10px}
-  header h1{font-size:17px}
+  header h1{font-size:15px;white-space:normal}
+  header{flex-wrap:wrap}
   header .src{display:none}
+  header .logos{height:24px}header .div{display:none}
   main{display:block;height:auto}
   #mapa{height:62vh;height:62svh;min-height:320px;touch-action:none;border-bottom:1px solid var(--linea)}
   .ley{left:8px;bottom:8px;padding:6px 8px;font-size:11px;max-width:60%}
@@ -110,6 +116,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header>
+  <img class="logos" src="recursos/logos_gem.png" alt="Gobierno del Estado de México · Salud · ISEM" width="340" height="38"><span class="div"></span>
   <h1>AGEB de la <em>Jurisdicción Sanitaria XIX Texcoco</em></h1>
   <div class="src">Polígonos: INEGI, Marco Geoestadístico 2025 · Población: Censo 2020 (AGEB urbanas)<br>
   Cobertura: padrón de unidades con sus AGEB (Atención Médica de Primer Nivel) · Unidades: catálogo JST<br>
@@ -144,6 +151,9 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
     <table><thead><tr><th data-o="ageb">AGEB</th><th data-o="municipio">Municipio</th><th data-o="estado">Estado</th><th data-o="pobtot" class="num">Población</th></tr></thead><tbody id="tb"></tbody></table>
     <p class="nota">Las AGEB que ninguna unidad registra en el padrón se cuentan como zona descubierta (rayado rojo); también las filas del padrón con la cobertura en blanco.
     La clave del padrón se normalizó (p. ej. «476» → 047-6); lo dudoso está en revision_padron.csv.</p>
+    <p class="fuentes"><b>Fuentes.</b> Polígonos: INEGI, Marco Geoestadístico 2025. Población: Censo 2020. Cobertura: padrón de unidades
+    con sus AGEB (Atención Médica de Primer Nivel). Unidades: catálogo JST. Colonias: INEGI, Delimitación de Colonias 2025
+    (cabeceras de Chicoloapan y Texcoco). Jurisdicción Sanitaria Texcoco · Promoción de la Salud.</p>
   </aside>
 </main>
 <script>
